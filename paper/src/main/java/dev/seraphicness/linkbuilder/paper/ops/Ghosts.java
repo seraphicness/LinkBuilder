@@ -38,7 +38,8 @@ public final class Ghosts {
             "paint", "noise_paint", "gradient", "autoshade", "forest", "flora", "fluid_ball", "fluid_fill", "feature_place", "structure_place",
             "terrain_caves", "terrain_erode", "terrain_generate", "terrain_layers", "terrain_river", "terrain_road", "terrain_terrace",
             "regen", "snapshot_restore", "place_block", "break_block", "color_field", "floodfill", "modify_revolve", "modify_rotate", "modify_translate", "modify_twist", "use_block", "tool", "placement_commit", "extrude_face", "builder_smear", "builder_stack",
-            "erase_connected", "script_run", "stamp_place");
+            "erase_connected", "script_run", "stamp_place",
+            "modifiers", "boolean", "bevel", "inset", "bisect", "lattice", "soft_move", "sculpt_field", "clone", "project_image", "sweep", "nodes");
 
     private Ghosts() {
     }
