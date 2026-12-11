@@ -183,10 +183,17 @@ public final class LinkBuilderPlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onWorldChange(org.bukkit.event.player.PlayerChangedWorldEvent e) {
+        router.reapplyView(e.getPlayer());
         PlayerSession s = sessions.getIfPresent(e.getPlayer().getUniqueId());
         if (s != null && s.modAccepted()) {
             router.listing(e.getPlayer(), "annotations", UtilityModule.rows(e.getPlayer().getWorld().getName()));
         }
+    }
+
+    /** Respawning makes a new player inside the server, whose chunk loader has the server's distance again. */
+    @EventHandler
+    public void onRespawn(org.bukkit.event.player.PlayerRespawnEvent e) {
+        router.reapplyView(e.getPlayer());
     }
 
     /** The mod moves the player through blocks itself; without this the server would push them back. */
@@ -202,6 +209,7 @@ public final class LinkBuilderPlugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent e) {
+        router.forgetView(e.getPlayer().getUniqueId());
         runner.cancel(e.getPlayer().getUniqueId());
         router.forget(e.getPlayer().getUniqueId());
         dev.seraphicness.linkbuilder.paper.modules.TransferModule.forget(e.getPlayer().getUniqueId());

@@ -427,6 +427,7 @@ public final class ClientState {
             scriptRequest = nextRequest;
         }
         ClientNet.send(new C2S.Action(nextRequest, action, args.asMap()));
+        Studio.sent(action, args, nextRequest);
         return nextRequest++;
     }
 

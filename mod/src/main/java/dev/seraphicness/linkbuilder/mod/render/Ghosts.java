@@ -83,11 +83,14 @@ public final class Ghosts {
     public static BlockState at(int x, int y, int z) {
         Long2ObjectMap<BlockState[]> m = shown;
         if (m.isEmpty()) {
-            return null;
+            return Visibility.hides(x, y, z) ? AIR : null;
         }
         BlockState[] s = m.get(SectionPos.asLong(x >> 4, y >> 4, z >> 4));
-        return s == null ? null : s[(y & 15) << 8 | (z & 15) << 4 | x & 15];
+        BlockState g = s == null ? null : s[(y & 15) << 8 | (z & 15) << 4 | x & 15];
+        return g == null && Visibility.hides(x, y, z) ? AIR : g;
     }
+
+    private static final BlockState AIR = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
 
     public static boolean covers(int sx, int sy, int sz) {
         Long2ObjectMap<BlockState[]> m = shown;

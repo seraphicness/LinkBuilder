@@ -14,6 +14,7 @@ import dev.seraphicness.linkbuilder.mod.gui.PanelScreen;
 import dev.seraphicness.linkbuilder.mod.net.ClientNet;
 import dev.seraphicness.linkbuilder.mod.render.Ghosts;
 import dev.seraphicness.linkbuilder.mod.state.ClientState;
+import dev.seraphicness.linkbuilder.mod.state.Studio;
 import dev.seraphicness.linkbuilder.mod.state.Options;
 import dev.seraphicness.linkbuilder.mod.state.Symmetry;
 import dev.seraphicness.linkbuilder.mod.state.Tool;
@@ -42,9 +43,10 @@ public final class BuilderInput {
     private static final Map<String, String> INVERSE = Map.of(
             "height_raise", "height_lower", "height_lower", "height_raise",
             "sculpt_add", "sculpt_remove", "sculpt_remove", "sculpt_add",
-            "grow", "melt", "melt", "grow");
+            "grow", "melt", "melt", "grow", "sculpt_field:inflate", "sculpt_field:deflate", "sculpt_field:deflate", "sculpt_field:inflate");
 
-    private static final java.util.Set<String> CONTINUOUS = java.util.Set.of("height_raise", "height_lower", "height_smooth");
+    private static final java.util.Set<String> CONTINUOUS = java.util.Set.of("height_raise", "height_lower", "height_smooth", "sculpt_field:inflate",
+            "sculpt_field:deflate", "sculpt_field:blob");
 
     /** Without a preview: they change no blocks, need a direction, or only go by what is there at the time. */
     private static final java.util.Set<String> NO_PREVIEW = java.util.Set.of("brush_select", "smear", "set_biome", "generate_biome", "butcher", "regen");
@@ -223,8 +225,9 @@ public final class BuilderInput {
     }
 
     private static boolean moved(ClientState s, BlockPos c) {
-        // Stamps that barely moved would just repaint the same blocks.
-        double min = Math.max(1, s.brushRadius * 0.4);
+        // Stamps that barely moved would just repaint the same blocks; "space" strokes keep the distance chosen.
+        double min = Studio.stroke.equals("space") ? Math.max(1, 2 * s.brushRadius * Math.max(0.05, Studio.strokeSpacing))
+                : s.brushAction.equals("sculpt_field:grab") ? 1 : Math.max(1, s.brushRadius * 0.4);
         return lastStamp == null || lastStamp.distanceSq(c) >= min * min;
     }
 
@@ -326,6 +329,21 @@ public final class BuilderInput {
             attackDown = true;
         }
         if (!useDown && !attackDown) {
+            if (lineFrom != null && lineTo != null) {
+                // Line stroke: the stamps go down along the line once the button is let go.
+                double step = Math.max(1, s.brushRadius * Math.max(0.1, Studio.strokeSpacing));
+                double len = Math.sqrt(lineFrom.distanceSq(lineTo));
+                int n = (int) Math.max(1, Math.ceil(len / step));
+                BlockPos prevStamp = null;
+                for (int i = 0; i <= n; i++) {
+                    double f = i / (double) n;
+                    BlockPos at = new BlockPos((int) Math.round(lineFrom.x() + (lineTo.x() - lineFrom.x()) * f),
+                            (int) Math.round(lineFrom.y() + (lineTo.y() - lineFrom.y()) * f), (int) Math.round(lineFrom.z() + (lineTo.z() - lineFrom.z()) * f));
+                    stamp(s, at, prevStamp, lineAction, lineSubtract);
+                    prevStamp = at;
+                }
+            }
+            lineFrom = lineTo = null;
             if (stroke != null) {
                 s.reseed(); // the stroke was made with the numbers of its preview
             }
@@ -345,8 +363,9 @@ public final class BuilderInput {
             return;
         }
         BlockPos c = t.hit();
+        boolean line = Studio.stroke.equals("line");
         // Elevation goes on while the button is held; the others wait until the mouse has moved.
-        if (!CONTINUOUS.contains(s.brushAction) && !moved(s, c)) {
+        if (!line && !CONTINUOUS.contains(s.brushAction) && !moved(s, c)) {
             return;
         }
         BlockPos prev = lastStamp;
@@ -366,9 +385,46 @@ public final class BuilderInput {
                 return;
             }
         }
+        if (line) {
+            if (lineFrom == null) {
+                lineFrom = c;
+                lineAction = action;
+                lineSubtract = subtract;
+            }
+            lineTo = c;
+            brushCooldown = 0;
+            return;
+        }
+        stamp(s, c, prev, action, subtract);
+    }
+
+    private static BlockPos lineFrom, lineTo;
+    private static String lineAction;
+    private static boolean lineSubtract;
+
+    /** The line of a line stroke being drawn, for the preview: {@code null} if none. */
+    public static BlockPos[] strokeLine() {
+        return lineFrom == null || lineTo == null ? null : new BlockPos[] { lineFrom, lineTo };
+    }
+
+    private static void stamp(ClientState s, BlockPos c, BlockPos prev, String action, boolean subtract) {
+        String kind = null;
+        if (action.startsWith("sculpt_field:")) {
+            kind = action.substring(13);
+            action = "sculpt_field";
+            if (kind.equals("grab") && prev == null) {
+                return; // grab needs a drag direction
+            }
+        }
         List<Symmetry.Copy> copies = Symmetry.copies(s, c);
         for (Symmetry.Copy copy : copies) {
             ActionArgs args = brushArgs(s, copy.pos());
+            if (kind != null) {
+                args.put("kind", kind).put("falloff", Studio.falloff);
+                if (prev != null) {
+                    args.put("dx", c.x() - prev.x()).put("dy", c.y() - prev.y()).put("dz", c.z() - prev.z());
+                }
+            }
             if (subtract) {
                 args.put("selmode", "subtract");
             }
@@ -380,7 +436,7 @@ public final class BuilderInput {
                 }
             }
             int id = s.action(action, s.seeded(args));
-            if (copy.isIdentity() && action.equals(s.brushAction)) {
+            if (copy.isIdentity() && (action.equals(s.brushAction) || kind != null)) {
                 Ghosts.hold(id);
             }
         }
@@ -388,7 +444,7 @@ public final class BuilderInput {
 
     /** What the next stamp of the brush would do; {@code null} if that cannot be shown. */
     public static ActionArgs brushPreview(ClientState s, BlockPos c) {
-        if (!dev.seraphicness.linkbuilder.mod.state.Prefs.get().theme.brushPreview || NO_PREVIEW.contains(s.brushAction)) {
+        if (!dev.seraphicness.linkbuilder.mod.state.Prefs.get().theme.brushPreview || NO_PREVIEW.contains(s.brushAction) || s.brushAction.startsWith("sculpt_field:")) {
             return null;
         }
         ActionArgs a = s.tool == Tool.BRUSH ? brushArgs(s, c) : lineArgs(s, c);
@@ -1098,6 +1154,17 @@ public final class BuilderInput {
     /** Where the middle of the shape is when it is put on a cell. */
     public static BlockPos shapeCentre(ClientState s, BlockPos at) {
         return Options.raw("shape.pivot", "centre").equals("base") && !s.shapeType.flat() ? at.offset(0, (int) Math.round(s.ry), 0) : at;
+    }
+
+    /** A shape floating at a point, as if the shape tool had been used there (Shift+A). */
+    public static void shapeAt(ClientState s, BlockPos at) {
+        Placement.made("shape", p -> shapeArgs(s, p), (axis, deg) -> {
+            switch (axis) {
+                case 0 -> s.pitch = turned(s.pitch, deg);
+                case 1 -> s.yaw = turned(s.yaw, deg);
+                default -> s.roll = turned(s.roll, deg);
+            }
+        }, at);
     }
 
     public static ActionArgs shapeArgs(ClientState s, BlockPos at) {

@@ -149,6 +149,7 @@ public final class WorldPreview {
         if (s.showDisplays) {
             displays(s);
         }
+        StudioRender.render(s);
         Gizmo.render(s);
         if (floating != null) {
             return;

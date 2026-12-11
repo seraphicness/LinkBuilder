@@ -275,6 +275,34 @@ public final class LocalFiles {
 
     // ------------------------------------------------------------------- pictures
 
+    /** Sends a picture to the server's image folder, for projecting it onto blocks. */
+    public static void uploadImage(Path file) {
+        ClientState s = ClientState.get();
+        byte[] data;
+        try {
+            if (Files.size(file) > MAX_FILE) {
+                s.notify(Lang.t("files.too_large", MAX_FILE >> 20));
+                return;
+            }
+            data = Files.readAllBytes(file);
+        } catch (IOException e) {
+            s.notify(Lang.t("files.cannot_read", file.getFileName()));
+            return;
+        }
+        int parts = Math.max(1, (data.length + PART - 1) / PART);
+        for (int i = 0; i < parts; i++) {
+            byte[] part = java.util.Arrays.copyOfRange(data, i * PART, Math.min(data.length, (i + 1) * PART));
+            if (s.action("image_upload", ActionArgs.create().put("name", file.getFileName().toString()).put("part", i).put("parts", parts)
+                    .put("data", Base64.getEncoder().encodeToString(part))) < 0) {
+                return;
+            }
+        }
+    }
+
+    public static void chooseImage(Consumer<Path> then) {
+        open(Lang.t("ui.image"), "png;jpg;jpeg", then);
+    }
+
     /** Copies a picture next to the others and gives its name there. */
     public static void choosePicture(Consumer<String> then) {
         open(Lang.t("ui.image"), "png;jpg;jpeg;bmp;gif", p -> {

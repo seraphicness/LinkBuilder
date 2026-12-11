@@ -182,6 +182,11 @@ public final class Placement {
         return new BlockPos((int) Math.floor(cx - size.x() / 2.0 + 1e-6), (int) Math.floor(cy - size.y() / 2.0 + 1e-6), (int) Math.floor(cz - size.z() / 2.0 + 1e-6));
     }
 
+    /** Where the server would put the blocks: as paste positions them. */
+    public BlockPos anchor() {
+        return at();
+    }
+
     /** The position the server is told. */
     private BlockPos at() {
         if (action != null) {

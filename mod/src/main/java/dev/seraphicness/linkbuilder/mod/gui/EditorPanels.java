@@ -29,6 +29,7 @@ import dev.seraphicness.linkbuilder.mod.render.TextureColors;
 import dev.seraphicness.linkbuilder.mod.net.LocalFiles;
 import dev.seraphicness.linkbuilder.mod.state.ClientState;
 import dev.seraphicness.linkbuilder.mod.state.Options;
+import dev.seraphicness.linkbuilder.mod.state.Studio;
 import dev.seraphicness.linkbuilder.mod.state.Prefs;
 import dev.seraphicness.linkbuilder.mod.state.Symmetry;
 import dev.seraphicness.linkbuilder.mod.state.Tool;
@@ -56,7 +57,7 @@ final class EditorPanels {
 
     /** Right-hand panel sets, chosen at the top right. */
     enum Mode {
-        EDIT(Icon.EDIT), BRUSH(Icon.BRUSH), TERRAIN(""), CREATE(Icon.SHAPE), LIBRARY(Icon.FOLDER), WORLD(Icon.WORLD), SETTINGS(Icon.SETTINGS);
+        EDIT(Icon.EDIT), BRUSH(Icon.BRUSH), TERRAIN(""), CREATE(Icon.SHAPE), MODEL(Icon.MODEL), LIBRARY(Icon.FOLDER), WORLD(Icon.WORLD), SETTINGS(Icon.SETTINGS);
 
         final String icon;
 
@@ -74,7 +75,8 @@ final class EditorPanels {
             "height_flatten", "height_smooth", "height_cone", "terrain_generate", "terrain_erode", "terrain_terrace", "terrain_layers",
             "set", "replace", "convert", "set_biome", "script_run", "fluid_ball", "rock", "brush_select", "paste_tiled", "autoshade", "clear",
             "overlay", "naturalize", "deform", "generate", "forest", "flora", "snow", "thaw", "green", "snow_smooth", "morph", "generate_biome",
-            "heightmap_image", "feature_place", "structure_place", "regen", "snapshot_restore", "butcher");
+            "heightmap_image", "feature_place", "structure_place", "regen", "snapshot_restore", "butcher", "sculpt_field:grab", "sculpt_field:inflate",
+            "sculpt_field:deflate", "sculpt_field:pinch", "sculpt_field:crease", "sculpt_field:blob");
     static final List<String> SELECTION_TYPES = List.of("cuboid", "extend", "sphere", "ellipsoid", "cyl", "poly", "convex");
     private static final List<String> QUICK = List.of("tree", "deltree", "repl", "floodfill", "cycler", "stacker", "pick", "build");
     private static final List<String> TREES = List.of("tree", "big_tree", "birch", "tall_birch", "redwood", "tall_redwood", "mega_redwood", "jungle",
@@ -670,11 +672,15 @@ final class EditorPanels {
         } else if (hasOptions() && ui.section("tool_options", Toolbox.active(s) == null ? s.tool.label() : Toolbox.active(s).label())) {
             toolOptions();
         }
+        if (adjustOpen && Studio.lastAction != null && ui.section("last_op", Lang.t("studio.last_op", Lang.option(Studio.lastAction)))) {
+            adjust();
+        }
         switch (mode) {
             case EDIT -> edit();
             case BRUSH -> brushMode();
             case TERRAIN -> terrain();
             case CREATE -> create();
+            case MODEL -> model().draw();
             case LIBRARY -> library();
             case WORLD -> world();
             case SETTINGS -> settings();
@@ -971,7 +977,55 @@ final class EditorPanels {
 
     // --------------------------------------------------------------------------- edit
 
+    /** How strokes are laid and how strong a brush is from middle to edge. */
+    private void brushFeel() {
+        ui.select("stroke", Lang.t("studio.stroke"), Studio.stroke, Studio.STROKES, v -> Lang.t("studio.stroke_" + v), v -> Studio.stroke = v);
+        if (!Studio.stroke.equals("dots")) {
+            ui.number("stroke_sp", Lang.t("studio.spacing"), Studio.strokeSpacing, 0.05, 0.05, 4, v -> Studio.strokeSpacing = v);
+        }
+        ui.note(Lang.t("studio.falloff_note"));
+        CurveEditor.draw(ui, "falloff", Studio.falloff, v -> Studio.falloff = v);
+    }
+
+    /** The 3D cursor, pivot, snapping, proportional editing and the view: shared by editing and modelling. */
+    void studioSection() {
+        ui.select("pivot", Lang.t("studio.pivot"), Studio.pivot, Studio.PIVOTS, v -> Lang.t("pivot." + v), v -> Studio.pivot = v);
+        ui.checks(new Check(Lang.t("studio.snap"), Studio.snap, v -> Studio.snap = v), new Check(Lang.t("modal.proportional"), Studio.proportional, v -> Studio.proportional = v));
+        if (Studio.snap) {
+            ui.select("snap_to", Lang.t("studio.snap_to"), Studio.snapTo, Studio.SNAPS, Lang::option, v -> Studio.snapTo = v);
+            if (Studio.snapTo.equals("increment")) {
+                ui.number("snap_step", Lang.t("studio.snap_step"), Studio.snapStep, 1, 1, 64, v -> Studio.snapStep = v);
+            }
+        }
+        if (Studio.proportional) {
+            ui.number("prop_r", Lang.t("studio.prop_radius"), Studio.propRadius, 1, 1, 64, v -> Studio.propRadius = v);
+            CurveEditor.draw(ui, "prop_falloff", Studio.falloff, v -> Studio.falloff = v);
+        }
+        if (Studio.cursor != null) {
+            ui.vector("cursor", Lang.t("studio.cursor"), new double[] { Studio.cursor.x, Studio.cursor.y, Studio.cursor.z }, 1, -30_000_000, 30_000_000,
+                    (i, v) -> Studio.cursor = new Vec3(i == 0 ? v : Studio.cursor.x, i == 1 ? v : Studio.cursor.y, i == 2 ? v : Studio.cursor.z));
+        }
+        ui.buttons(b(Lang.t("key.cursor_to_selection"), () -> {
+            var sel = s.selection();
+            if (sel != null) {
+                Studio.cursor = new Vec3((sel.min().x() + sel.max().x() + 1) / 2.0, (sel.min().y() + sel.max().y() + 1) / 2.0, (sel.min().z() + sel.max().z() + 1) / 2.0);
+            }
+        }), b(Lang.t("pie.cursor_clear"), () -> Studio.cursor = null));
+        ui.note(Lang.t("studio.cursor_note", Keys.show("cursor_place"), Keys.show("grab"), Keys.show("rotate"), Keys.show("scale")));
+        ui.checks(new Check(Lang.t("key.ortho"), Studio.ortho, v -> Studio.ortho = v), new Check(Lang.t("key.xray"), Studio.xray, v -> Studio.xray = v),
+                new Check(Lang.t("key.wireframe"), Studio.wireframe, v -> {
+                    Studio.wireframe = v && s.selection() != null;
+                    dev.seraphicness.linkbuilder.mod.render.Visibility.wire(Studio.wireframe ? s.selection() : null);
+                }), new Check(Lang.t("key.clip_region"), dev.seraphicness.linkbuilder.mod.render.Visibility.clip() != null,
+                        v -> dev.seraphicness.linkbuilder.mod.render.Visibility.clip(v ? s.selection() : null)),
+                new Check(Lang.t("key.local_view"), dev.seraphicness.linkbuilder.mod.render.Visibility.isolated() != null,
+                        v -> dev.seraphicness.linkbuilder.mod.render.Visibility.isolate(v ? s.selection() : null)));
+    }
+
     private void edit() {
+        if (ui.section("studio", Lang.t("studio.title"))) {
+            studioSection();
+        }
         if (ui.section("selection", Lang.t("editor.selection"))) {
             selection();
         }
@@ -1027,6 +1081,56 @@ final class EditorPanels {
             return null;
         }
         return args().put("pairs", pairs).put("shape", flag("cv_shape", true)).put("props", flag("cv_props", true)).put("mask", s.mask);
+    }
+
+    /** The panel of F9: the last operation's settings, to do it again differently. */
+    boolean adjustOpen, adjustFresh;
+
+    private void adjust() {
+        String action = Studio.lastAction;
+        ActionArgs a = Studio.lastArgs;
+        var docs = ActionDocs.args(action);
+        ui.note(adjustFresh ? Lang.t("studio.adjust_new") : Lang.t("studio.adjust_note"));
+        for (var e : docs.entrySet()) {
+            String arg = e.getKey();
+            if (arg.equals("ghost") || arg.equals("area") || arg.startsWith("b") && arg.length() == 2 && "xyz".indexOf(arg.charAt(1)) >= 0) {
+                continue;
+            }
+            String type = e.getValue()[0], def = e.getValue()[1], now = a.asMap().getOrDefault(arg, def == null ? "" : def);
+            String label = Lang.option(arg);
+            switch (type) {
+                case "boolean" -> ui.checks(new Check(label, Boolean.parseBoolean(now), v -> a.put(arg, v)));
+                case "integer", "number" -> ui.number("adj_" + arg, label, Ui.parse(now, 0), type.equals("integer") ? 1 : 0.5, -100000, 100000,
+                        v -> a.put(arg, type.equals("integer") ? Long.toString(Math.round(v)) : Ui.format(v)));
+                default -> ui.text("adj_" + arg, label, now, def == null ? "" : def, v -> a.put(arg, v));
+            }
+        }
+        ui.buttons(new Button(Icon.CHECK, adjustFresh ? Lang.t("studio.run") : Lang.t("studio.redo"), () -> {
+            if (!adjustFresh) {
+                act("undo", args());
+            }
+            adjustFresh = false;
+            ActionArgs copy = args();
+            a.asMap().forEach(copy::put);
+            act(action, copy);
+        }, false), b(Lang.t("studio.repeat"), () -> {
+            ActionArgs copy = args();
+            a.asMap().forEach(copy::put);
+            act(action, copy);
+        }), b(Lang.t("editor.close"), () -> adjustOpen = false));
+    }
+
+    private ModelPanel model;
+
+    ModelPanel model() {
+        if (model == null) {
+            model = new ModelPanel(ui, this);
+        }
+        return model;
+    }
+
+    void convertSection() {
+        convert();
     }
 
     private void convert() {
@@ -1282,6 +1386,9 @@ final class EditorPanels {
     private void brushMode() {
         if (ui.section("brush", Lang.t("tool.brush"))) {
             brush(BRUSH_ACTIONS);
+        }
+        if (ui.section("brush_feel", Lang.t("studio.brush_feel"))) {
+            brushFeel();
         }
         if (ui.section("quick", Lang.t("tool.quick"))) {
             quick();
@@ -2377,12 +2484,16 @@ final class EditorPanels {
         ui.note(Lang.t("ui.keys_note"));
         text("key_filter", "", "", Lang.t("editor.search"));
         String q = f("key_filter", "").toLowerCase(Locale.ROOT).trim();
-        ui.list("keys", Keys.all().stream().filter(b -> b.label().toLowerCase(Locale.ROOT).contains(q)).toList(), Ui.ROW, 320, Lang.t("ui.empty"),
-                b -> b.label() + "   " + (b == capturing ? "…" : "[" + Keys.text(Keys.combo(b)) + "]"), b -> b == capturing, null, (b, n) -> capturing = b);
-        ui.buttons(b(Lang.t("ui.keys_default"), () -> {
-            p.keys.clear();
-            p.save();
-        }));
+        java.util.Set<String> clash = Keys.clashes();
+        ui.list("keys", Keys.all().stream().filter(b -> b.label().toLowerCase(Locale.ROOT).contains(q) || Keys.text(Keys.combo(b)).toLowerCase(Locale.ROOT).contains(q)
+                        || Lang.t("keygroup." + b.group()).toLowerCase(Locale.ROOT).contains(q)).toList(), Ui.ROW, 420, Lang.t("ui.empty"),
+                b -> Lang.t("keygroup." + b.group()) + " · " + b.label() + "   " + (b == capturing ? "…" : "[" + Keys.text(Keys.combo(b)) + "]")
+                        + (clash.contains(Keys.combo(b)) ? "  ⚠" : ""), b -> b == capturing, null, (b, n) -> capturing = b);
+        ui.note(Lang.t("ui.keys_count", Keys.all().size(), Keys.all().stream().filter(b -> !Keys.combo(b).isEmpty()).count()));
+        ui.buttons(b(Lang.t("ui.keys_axiom"), () -> Keys.preset("axiom")), b(Lang.t("ui.keys_blender"), () -> Keys.preset("blender")));
+        if (!clash.isEmpty()) {
+            ui.note(Lang.t("ui.keys_clash"));
+        }
     }
 
     /** The next combination belongs to the binding chosen in the list. @return whether the key is used up */

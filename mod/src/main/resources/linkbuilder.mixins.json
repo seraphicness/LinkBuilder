@@ -20,7 +20,9 @@
     "GhostRegionMixin",
     "GhostEntityMixin",
     "GhostSodiumSliceMixin",
-    "GhostSodiumSectionsMixin"
+    "GhostSodiumSectionsMixin",
+    "OrthoMixin",
+    "ProjectionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

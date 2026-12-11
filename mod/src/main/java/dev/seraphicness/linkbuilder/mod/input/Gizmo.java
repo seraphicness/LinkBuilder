@@ -114,8 +114,8 @@ public final class Gizmo {
         return t.axis((axis + 1) % 3);
     }
 
-    private static final int[] AXIS_COLOR = { 0xFFFF5252, 0xFF69F0AE, 0xFF448AFF };
-    private static final int HOVER = 0xFFFFEB3B;
+    static final int[] AXIS_COLOR = { 0xFFFF5252, 0xFF69F0AE, 0xFF448AFF };
+    static final int HOVER = 0xFFFFEB3B;
 
     private static Handle hover;
     private static Handle dragHandle;
@@ -145,7 +145,7 @@ public final class Gizmo {
         if (!s.builderMode || Placement.get() != null) {
             return out;
         }
-        if (plainSelection(s)) {
+        if (plainSelection(s) && !Lattice.on()) {
             out.add(new Node(new SelectionTarget(s, s.selection()).centre(), 0));
             out.add(new Node(middle(s.pos1), 1));
             out.add(new Node(middle(s.pos2), 2));
@@ -163,6 +163,9 @@ public final class Gizmo {
 
     /** The current tool's own points, or {@code null}. */
     public static List<double[]> points(ClientState s) {
+        if (Lattice.on() && s.builderMode) {
+            return Lattice.points();
+        }
         return switch (s.tool) {
             case PATH -> s.pathPoints;
             case POINTS -> s.controlPoints;
@@ -211,7 +214,7 @@ public final class Gizmo {
         if (s.tool == Tool.GIZMO && s.selection() != null) {
             return new SelectionTarget(s, s.selection());
         }
-        if (plainSelection(s) && s.node >= 0 && s.node <= 2) {
+        if (plainSelection(s) && !Lattice.on() && s.node >= 0 && s.node <= 2) {
             return new CornerTarget(s, s.node, s.pos1, s.pos2);
         }
         List<double[]> pts = points(s);
@@ -220,6 +223,20 @@ public final class Gizmo {
             return new PointTarget(at, new Vec3(at[0], at[1], at[2]));
         }
         return s.tool == Tool.DISPLAY || s.tool == Tool.MARKER ? entity(s) : null;
+    }
+
+    static Target placementTarget(ClientState s, Placement p) {
+        return new PlacementTarget(s, p, p.centre());
+    }
+
+    static Target selectionTarget(ClientState s) {
+        return new SelectionTarget(s, s.selection());
+    }
+
+    /** A corner or a point is chosen: G, R and S work on it rather than on the selection. */
+    static boolean pointChosen(ClientState s) {
+        List<double[]> pts = points(s);
+        return s.node >= 0 && (pts != null && s.node < pts.size() || plainSelection(s) && s.node <= 2 && s.tool != Tool.GIZMO && s.tool != Tool.SELECT);
     }
 
     /** The chosen display or marker. */
@@ -526,6 +543,10 @@ public final class Gizmo {
     // ------------------------------------------------------------ drawing
 
     public static void render(ClientState s) {
+        if (Modal.active()) {
+            Modal.render(s);
+            return;
+        }
         if (dragHandle != null) {
             follow();
         }

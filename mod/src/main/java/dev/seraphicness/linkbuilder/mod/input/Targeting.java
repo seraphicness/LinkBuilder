@@ -73,10 +73,10 @@ public final class Targeting {
     /** Ray origin: the editor camera when active, otherwise the camera entity's eyes. */
     public static Vec3 eye(float partialTick) {
         if (CameraControl.active()) {
-            return CameraControl.eye(partialTick);
+            return CameraControl.eye(partialTick).add(Pointer.orthoOffset());
         }
         Entity cam = Minecraft.getInstance().getCameraEntity();
-        return cam == null ? Vec3.ZERO : cam.getEyePosition(partialTick);
+        return cam == null ? Vec3.ZERO : cam.getEyePosition(partialTick).add(Pointer.orthoOffset());
     }
 
     public static Vec3 dir(float partialTick) {

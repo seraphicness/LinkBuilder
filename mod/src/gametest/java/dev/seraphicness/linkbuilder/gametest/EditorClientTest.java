@@ -172,7 +172,7 @@ public final class EditorClientTest implements FabricClientGameTest {
         context.waitTicks(3);
     }
 
-    private static final List<String> MODES = List.of("EDIT", "BRUSH", "TERRAIN", "CREATE", "LIBRARY", "WORLD", "SETTINGS");
+    private static final List<String> MODES = List.of("EDIT", "BRUSH", "TERRAIN", "CREATE", "MODEL", "LIBRARY", "WORLD", "SETTINGS");
 
     private void fps(String what) {
         context.runOnClient(mc -> {
@@ -312,6 +312,117 @@ public final class EditorClientTest implements FabricClientGameTest {
         context.waitTicks(3);
         input.pressMouse(button);
         context.waitTicks(40);
+    }
+
+    /** A key as the editor gets it, with modifiers (0x1 shift, 0x40 ctrl, 0x100 alt). */
+    private void key(int key, char c, int mods) {
+        context.runOnClient(mc -> mc.gui.screen().keyPressed(new net.minecraft.client.input.KeyEvent(key, c, mods)));
+        context.waitTicks(3);
+    }
+
+    /** Blender-style work: objects, G with typed numbers, the search, pies, the 3D cursor, ortho and the modelling actions. */
+    private void studio(ClientState s, int ground) {
+        int y = ground + 30;
+        act("teleport", ActionArgs.create().put("x", 400.5).put("y", y + 8).put("z", 392.5).put("yaw", 0).put("pitch", 40));
+        act("select_box", ActionArgs.create().put("x1", 400).put("y1", y).put("z1", 400).put("x2", 402).put("y2", y + 2).put("z2", 402));
+        act("set", ActionArgs.create().put("pattern", "minecraft:stone"));
+        mode("MODEL");
+        context.waitTicks(10);
+        int objects = context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.state.Objects.all().size());
+        key(InputConstants.KEY_G, 'g', 0x40);
+        check("Ctrl+G makes an object of the selection", context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.state.Objects.all().size()) == objects + 1);
+        shot("st_1_object");
+
+        // G, X, 3, Enter: moved exactly three blocks along x
+        key(InputConstants.KEY_G, 'g', 0x100);
+        context.waitTicks(30);
+        check("Alt+G starts moving", context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.input.Modal.active()));
+        key(InputConstants.KEY_X, 'x', 0);
+        key(InputConstants.KEY_3, '3', 0);
+        shot("st_2_grab");
+        key(InputConstants.KEY_RETURN, '\r', 0);
+        context.waitTicks(40);
+        check("G X 3 moves the blocks three along x: " + block(400, y, 400) + " " + block(403, y, 400),
+                block(400, y, 400).contains("air") && block(403, y, 400).contains("stone") && block(405, y + 2, 402).contains("stone"));
+        check("the object went along", context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.state.Objects.all().stream()
+                .anyMatch(o -> o.box().min().x() == 403 && o.box().min().z() == 400)));
+
+        // F3 search
+        key(InputConstants.KEY_F3, '\0', 0);
+        check("F3 opens the command search", context.computeOnClient(mc -> EditorScreen.menuOpen()));
+        shot("st_3_search");
+        input.pressKey(InputConstants.KEY_ESCAPE);
+        context.waitTicks(3);
+
+        // Q pie
+        key(InputConstants.KEY_Q, 'q', 0);
+        context.waitTicks(3);
+        check("Q opens the tools pie", context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.gui.Pie.active()));
+        shot("st_4_pie");
+        input.pressKey(InputConstants.KEY_ESCAPE);
+        context.waitTicks(3);
+        check("Escape closes the pie", !context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.gui.Pie.active()));
+
+        // the 3D cursor, then ortho
+        input.setCursorPos(800, 500);
+        context.waitTicks(5);
+        key(InputConstants.KEY_C, 'c', 0);
+        check("C places the 3D cursor", context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.state.Studio.cursor != null));
+        key(InputConstants.KEY_NUMPAD5, '5', 0x40);
+        context.waitTicks(10);
+        check("Ctrl+numpad 5 turns on the orthographic view", context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.state.Studio.ortho));
+        input.pressKey(InputConstants.KEY_NUMPAD7);
+        context.waitTicks(10);
+        shot("st_5_ortho_top");
+        key(InputConstants.KEY_NUMPAD5, '5', 0x40);
+        context.waitTicks(5);
+        check("and off", !context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.state.Studio.ortho));
+        input.pressKey(InputConstants.KEY_NUMPAD5);
+        context.waitTicks(5);
+
+        // F9 after an operation
+        act("select_box", ActionArgs.create().put("x1", 403).put("y1", y).put("z1", 400).put("x2", 405).put("y2", y + 2).put("z2", 402));
+        act("replace", ActionArgs.create().put("from", "minecraft:stone").put("to", "minecraft:andesite"));
+        key(InputConstants.KEY_F9, '\0', 0);
+        context.waitTicks(5);
+        shot("st_6_adjust_last");
+        check("F9 knows the last operation: " + context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.state.Studio.lastAction),
+                "replace".equals(context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.state.Studio.lastAction)));
+        modelling(s, y);
+        act("select_box", ActionArgs.create().put("x1", 396).put("y1", y - 2).put("z1", 396).put("x2", 412).put("y2", y + 12).put("z2", 412));
+        act("set", ActionArgs.create().put("pattern", "minecraft:air"));
+        context.runOnClient(mc -> {
+            for (var o : List.copyOf(dev.seraphicness.linkbuilder.mod.state.Objects.all())) {
+                dev.seraphicness.linkbuilder.mod.state.Objects.remove(o);
+            }
+            dev.seraphicness.linkbuilder.mod.state.Studio.cursor = null;
+        });
+    }
+
+    /** The server's modelling actions on a small test piece. */
+    private void modelling(ClientState s, int y) {
+        // the andesite cube 403..405 is selected
+        act("modifiers", ActionArgs.create().put("stack", "array:count=2,dx=4"));
+        check("an array modifier adds a copy four along x: " + block(408, y + 1, 401), block(408, y + 1, 401).contains("andesite"));
+        act("undo", ActionArgs.create());
+        check("undone: " + block(408, y + 1, 401), block(408, y + 1, 401).contains("air"));
+        act("bevel", ActionArgs.create().put("radius", 1).put("mode", "cut").put("edges", "all"));
+        check("a bevel cuts the corner and keeps the middle: " + block(403, y, 400) + " " + block(404, y + 1, 401),
+                block(403, y, 400).contains("air") && block(404, y + 1, 401).contains("andesite"));
+        act("undo", ActionArgs.create());
+        act("boolean", ActionArgs.create().put("with", "box").put("op", "difference").put("bx1", 405).put("by1", y).put("bz1", 400).put("bx2", 407)
+                .put("by2", y + 2).put("bz2", 402).put("pattern", "minecraft:air"));
+        check("a boolean difference takes away where the other box is: " + block(405, y, 400) + " " + block(403, y, 400),
+                block(405, y, 400).contains("air") && block(403, y, 400).contains("andesite"));
+        act("undo", ActionArgs.create());
+        int undo = s.undoCount;
+        act("sculpt_field", ActionArgs.create().put("kind", "inflate").put("x", 404).put("y", y + 1).put("z", 401).put("radius", 3).put("strength", 1));
+        check("an inflate stroke runs: " + undo + " -> " + s.undoCount, s.undoCount == undo + 1);
+        shot("st_7_inflate");
+        act("bisect", ActionArgs.create().put("mode", "remove_front").put("nx", 1).put("ny", 0).put("nz", 0).put("px", 404.5).put("py", y + 1.5).put("pz", 401.5)
+                .put("gap", 0));
+        shot("st_8_bisect");
+        check("bisect leaves one half", s.undoCount == undo + 2);
     }
 
     /** Shapes, the paste preview, rings, quick tools, features, snapshots and regeneration with the mouse. */
@@ -1197,8 +1308,12 @@ public final class EditorClientTest implements FabricClientGameTest {
             s.terrainSculptKind = "raise";
             s.terrainSculptRadius = 10;
             s.terrainSculptStrength = 4;
+            s.tool = Tool.SELECT;
         });
+        var selBefore = context.computeOnClient(mc -> s.selection());
         drag(RIGHT, 640, 520, 860, 470);
+        check("the selection tool keeps the area while the terrain is shaped: " + selBefore + " -> " + s.selection(),
+                java.util.Objects.equals(selBefore, context.computeOnClient(mc -> s.selection())));
         context.waitTicks(10);
         int strokes = context.computeOnClient(mc -> s.terrainEdits.size());
         shot("srv_4_terrain_sculpted");
@@ -1289,6 +1404,7 @@ public final class EditorClientTest implements FabricClientGameTest {
         additions(s, ground);
         mcp(s, ground);
         assets(s, ground);
+        studio(s, ground);
         mode("LIBRARY");
         context.waitTicks(40);
         shot("srv_10_library");
@@ -1308,6 +1424,18 @@ public final class EditorClientTest implements FabricClientGameTest {
         context.runOnClient(mc -> mc.player.setXRot(12));
         context.waitTicks(100);
         shot("srv_11_far");
+        // dying makes a new player on the server: the own distance must come back by itself
+        context.runOnClient(mc -> mc.player.connection.sendCommand("kill Player0"));
+        context.waitFor(mc -> mc.player.isDeadOrDying() || mc.gui.screen() instanceof net.minecraft.client.gui.screens.DeathScreen, 200);
+        context.runOnClient(mc -> {
+            mc.player.respawn();
+            mc.gui.setScreen(null);
+        });
+        context.waitFor(mc -> mc.player != null && mc.player.isAlive() && !(mc.gui.screen() instanceof net.minecraft.client.gui.screens.DeathScreen), 400);
+        context.waitTicks(60);
+        check("the own render distance survives a respawn: " + context.computeOnClient(mc -> mc.options.getEffectiveRenderDistance()),
+                context.computeOnClient(mc -> mc.options.getEffectiveRenderDistance()) == 44);
+        context.runOnClient(mc -> mc.player.connection.sendCommand("gamemode creative Player0"));
         context.runOnClient(mc -> s.setViewDistance(0));
         context.waitTicks(60);
         check("back to the server's distance", context.computeOnClient(mc -> mc.options.getEffectiveRenderDistance()) == before);

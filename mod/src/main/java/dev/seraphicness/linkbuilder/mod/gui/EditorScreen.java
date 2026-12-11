@@ -8,6 +8,9 @@ import dev.seraphicness.linkbuilder.mod.gui.ui.Icon;
 import dev.seraphicness.linkbuilder.mod.gui.ui.Ui;
 import dev.seraphicness.linkbuilder.mod.gui.ui.Ui.Item;
 import dev.seraphicness.linkbuilder.mod.input.Placement;
+import dev.seraphicness.linkbuilder.mod.input.Modal;
+import dev.seraphicness.linkbuilder.mod.input.Picker;
+import dev.seraphicness.linkbuilder.mod.state.Studio;
 import dev.seraphicness.linkbuilder.mod.input.Keys;
 import dev.seraphicness.linkbuilder.mod.input.Gizmo;
 import dev.seraphicness.linkbuilder.mod.input.BuilderTools;
@@ -191,7 +194,9 @@ public final class EditorScreen extends Screen {
                 ui.rect((int) ((x + 1) / 2 * w) - 1, (int) ((1 - y) / 2 * h) - 1, 3, 3, 0xFFFF80AB);
             }
         }
+        studioOverlay(ui, left, w - right, top);
         ui.end();
+        pieClick = pieRight = false;
         EntityPanels.flush(ui, false);
         view(ui);
         if (ui.droppedOnWorld() != null) {
@@ -200,6 +205,70 @@ public final class EditorScreen extends Screen {
         if (ui.hovered() != null && Placement.get() == null) {
             s.preview(ui.hovered());
         }
+    }
+
+    private final StudioCommands studio = new StudioCommands(this, PANELS);
+    private boolean pieClick, pieRight;
+
+    /** What G/R/S is doing, the waiting picker, the view's state, and an open pie. */
+    private void studioOverlay(Ui ui, int x0, int x1, int top) {
+        String line = Modal.active() ? Modal.status() : Picker.active() ? Lang.t("model.click_face") + "   ·   Esc" : "";
+        List<String> flags = new java.util.ArrayList<>();
+        if (Studio.ortho) {
+            flags.add(Lang.t("key.ortho"));
+        }
+        if (Studio.xray) {
+            flags.add(Lang.t("key.xray"));
+        }
+        if (Studio.wireframe) {
+            flags.add(Lang.t("key.wireframe"));
+        }
+        if (dev.seraphicness.linkbuilder.mod.render.Visibility.clip() != null) {
+            flags.add(Lang.t("key.clip_region"));
+        }
+        if (dev.seraphicness.linkbuilder.mod.render.Visibility.isolated() != null) {
+            flags.add(Lang.t("key.local_view"));
+        }
+        if (Studio.snap) {
+            flags.add(Lang.t("modal.snap") + " " + Lang.option(Studio.snapTo));
+        }
+        if (Studio.proportional) {
+            flags.add(Lang.t("modal.proportional"));
+        }
+        if (!Studio.pivot.equals("bounds")) {
+            flags.add(Lang.t("pivot." + Studio.pivot));
+        }
+        if (!flags.isEmpty()) {
+            String f = String.join("  ·  ", flags);
+            int fw = ui.textWidth(f) + 20;
+            ui.rect(x0 + 8, top + 8, fw, 24, 0xB0101418);
+            ui.text(f, x0 + 18, top + 8, 24, Ui.MUTED);
+        }
+        if (!line.isEmpty()) {
+            String fit = ui.fit(line, x1 - x0 - 40);
+            int lw = ui.textWidth(fit) + 24, lx = (x0 + x1 - lw) / 2;
+            ui.rect(lx, top + 40, lw, 28, 0xD0101418);
+            ui.rect(lx, top + 40, 3, 28, ui.accent());
+            ui.text(fit, lx + 14, top + 40, 28, Ui.TEXT);
+        }
+        Pie.draw(ui, pieClick, pieRight);
+    }
+
+    /** Whether a menu (such as the command search) is open. */
+    public static boolean menuOpen() {
+        return UI.popupOpen();
+    }
+
+    boolean runCommand(String id) {
+        return command(id);
+    }
+
+    void menuAtMouse(String id, List<Ui.Item> items) {
+        UI.contextMenu(id, items);
+    }
+
+    void searchMenu(List<Ui.Item> items) {
+        UI.searchMenu("search", UI.width() / 2 - 260, 90, 520, items);
     }
 
     private static int menuWidth(String label) {
@@ -495,7 +564,7 @@ public final class EditorScreen extends Screen {
     }
 
     /** Looks at the selection from a fixed side, as the number pad does in modelling programs. */
-    private void look(float yaw, float pitch) {
+    void look(float yaw, float pitch) {
         if (CameraControl.mode() != CameraControl.Mode.ORBIT) {
             PANELS.orbit();
         }
@@ -520,6 +589,15 @@ public final class EditorScreen extends Screen {
         boolean over = ui.overWorld() && mx >= 0 && my >= 0 && mx < ui.width() && my < ui.height();
         Pointer.cursor(mx / ui.width() * 2 - 1, 1 - my / ui.height() * 2, over && (drag == Drag.NONE || drag == Drag.TOOL || drag == Drag.HANDLE));
         int[] e = ui.worldEvent();
+        // While G/R/S runs, or a tool waits for a block, a click belongs to them.
+        if (e != null && e[1] == 1 && dragButton == 0 && (Modal.active() || Picker.active()) && e[0] != 2) {
+            if (Modal.active()) {
+                Modal.click(s, e[0]);
+            } else {
+                Picker.click();
+            }
+            e = null;
+        }
         if (e != null && e[1] == 1 && dragButton == 0) {
             dragButton = e[0];
             dragX = lastX = mx;
@@ -540,10 +618,15 @@ public final class EditorScreen extends Screen {
             dragButton = 0;
             drag = Drag.NONE;
         }
-        double wheel = over ? viewWheel : 0;
+        // A flick of the wheel pushes; it must never throw the player out of the world.
+        double wheel = over ? Math.clamp(viewWheel, -4, 4) : 0;
         viewWheel = 0;
         if (wheel != 0) {
-            if (!BuilderInput.onEditorScroll(wheel) && minecraft.player.getAbilities().flying) {
+            if (BuilderInput.onEditorScroll(wheel)) {
+                // the tool used it
+            } else if (dev.seraphicness.linkbuilder.mod.render.Ortho.on()) {
+                dev.seraphicness.linkbuilder.mod.render.Ortho.zoom(wheel);
+            } else if (minecraft.player.getAbilities().flying) {
                 minecraft.player.addDeltaMovement(Targeting.dir(1f).scale(wheel * 0.5));
             }
         }
@@ -572,7 +655,8 @@ public final class EditorScreen extends Screen {
             drag = Drag.LOOK;
         } else {
             drag = Drag.TOOL;
-            boxDrag = Placement.get() == null && s.tool == Tool.SELECT && s.plainBox();
+            // While the mouse shapes the terrain preview, the selection tool must not take the drag.
+            boxDrag = Placement.get() == null && s.tool == Tool.SELECT && s.plainBox() && !dev.seraphicness.linkbuilder.mod.input.TerrainSculpt.active(s);
             Pointer.press(minecraft.hasShiftDown());
         }
     }
@@ -584,7 +668,8 @@ public final class EditorScreen extends Screen {
                 Pointer.release();
                 if (boxDrag && dragMoved && s.pos2 != null) {
                     s.setPos(2, s.pos2);
-                } else if (dragMoved && s.tool == Tool.SELECT && Placement.get() == null && List.of("sphere", "ellipsoid", "cyl", "extend").contains(s.selType)) {
+                } else if (dragMoved && s.tool == Tool.SELECT && Placement.get() == null && !dev.seraphicness.linkbuilder.mod.input.TerrainSculpt.active(s)
+                        && List.of("sphere", "ellipsoid", "cyl", "extend").contains(s.selType)) {
                     Pointer.click(false); // the shape's second point
                 }
                 boxDrag = false;
@@ -690,6 +775,11 @@ public final class EditorScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
+        if (Pie.active()) {
+            pieClick |= e.button() == 0;
+            pieRight |= e.button() == 1;
+            return true;
+        }
         UI.mouse(e.button(), true, e.x(), e.y(), twice);
         return true;
     }
@@ -703,7 +793,10 @@ public final class EditorScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mx, double my, double h, double v) {
         UI.wheel(v);
-        viewWheel += v;
+        // Only turns made over the world move the camera, however far the mouse is when the next frame comes.
+        if (!UI.coveredAt(mx, my)) {
+            viewWheel += v;
+        }
         return true;
     }
 
@@ -740,6 +833,17 @@ public final class EditorScreen extends Screen {
             pressed = Keys.text(Keys.of(e));
             pressedAt = System.currentTimeMillis();
         }
+        if (Pie.active() && e.isEscape()) {
+            Pie.close();
+            return true;
+        }
+        if (Modal.key(s, e)) {
+            return true;
+        }
+        if (e.isEscape() && Picker.active()) {
+            Picker.cancel();
+            return true;
+        }
         if (e.isEscape()) {
             if (UI.popupOpen()) {
                 UI.closePopup();
@@ -747,14 +851,6 @@ public final class EditorScreen extends Screen {
                 onClose();
             }
             return true;
-        }
-        switch (e.key()) {
-            case InputConstants.KEY_NUMPAD1 -> look(e.hasControlDown() ? 0 : 180, 0);
-            case InputConstants.KEY_NUMPAD3 -> look(e.hasControlDown() ? -90 : 90, 0);
-            case InputConstants.KEY_NUMPAD7 -> look(180, e.hasControlDown() ? -90 : 90);
-            case InputConstants.KEY_NUMPAD5 -> CameraControl.reset();
-            default -> {
-            }
         }
         if (BuilderInput.isEditorKey(e)) {
             onClose();
@@ -891,7 +987,7 @@ public final class EditorScreen extends Screen {
                 }
             }
             default -> {
-                return false;
+                return studio.run(id);
             }
         }
         return true;
@@ -908,6 +1004,9 @@ public final class EditorScreen extends Screen {
 
     @Override
     public boolean keyReleased(KeyEvent e) {
+        if (Pie.active() && !Keys.modifier(e)) {
+            Pie.released(UI);
+        }
         for (KeyMapping k : movement()) {
             if (k.matches(e)) {
                 k.setDown(false);

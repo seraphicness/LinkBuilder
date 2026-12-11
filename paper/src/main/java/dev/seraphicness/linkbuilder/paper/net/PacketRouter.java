@@ -138,8 +138,28 @@ public final class PacketRouter implements Editor.StateSync {
         return player.hasPermission("linkbuilder.view-distance") ? Math.clamp(editor.settings().maxViewDistance(), 0, ViewDistance.limit()) : 0;
     }
 
+    /** What each player asked for: a respawn or a world change makes a new loader that has forgotten it. */
+    private final java.util.Map<UUID, Integer> wantedView = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** After a respawn or a world change: the player's own distance again, once the new loader exists. */
+    public void reapplyView(Player player) {
+        Integer chunks = wantedView.get(player.getUniqueId());
+        if (chunks != null && chunks > 0) {
+            player.getScheduler().runDelayed(org.bukkit.plugin.java.JavaPlugin.getProvidingPlugin(PacketRouter.class), t -> {
+                if (player.isOnline()) {
+                    viewDistance(player, chunks);
+                }
+            }, null, 2L);
+        }
+    }
+
+    public void forgetView(UUID id) {
+        wantedView.remove(id);
+    }
+
     private void viewDistance(Player player, int chunks) {
         int max = maxViewDistance(player), wanted = Math.clamp(chunks, 0, max);
+        wantedView.put(player.getUniqueId(), wanted);
         try {
             int now = ViewDistance.set(player, wanted);
             messaging.send(player, new S2C.ViewDistance(wanted == 0 ? 0 : now, max));

@@ -305,6 +305,10 @@ public final class Ui {
         carrying |= carried != null && leftDown && far > 6;
         droppedOnWorld = null;
         overUi = false;
+        List<int[]> done = lastCovers;
+        lastCovers = covers;
+        covers = done;
+        covers.clear();
         tip = null;
         hovered = null;
         seen.clear();
@@ -705,6 +709,24 @@ public final class Ui {
     /** Marks an area as interface: the world does not see the mouse there. */
     public void cover(int x0, int y0, int rw, int rh) {
         overUi |= inside(x0, y0, rw, rh);
+        covers.add(new int[] { x0, y0, rw, rh });
+    }
+
+    /** Areas marked as interface in this frame and in the last one finished. */
+    private List<int[]> covers = new ArrayList<>(), lastCovers = new ArrayList<>();
+
+    /**
+     * Whether a point in screen coordinates (as mouse events give them) lay on the interface in the last frame.
+     * Wheel turns arrive between frames, perhaps somewhere else than where the next frame finds the mouse.
+     */
+    public boolean coveredAt(double screenX, double screenY) {
+        double x = toUnits(screenX), y = toUnits(screenY);
+        for (int[] c : lastCovers) {
+            if (x >= c[0] && y >= c[1] && x < c[0] + c[2] && y < c[1] + c[3]) {
+                return true;
+            }
+        }
+        return popup != null;
     }
 
     public void tip(String s) {
@@ -1541,6 +1563,12 @@ public final class Ui {
 
     public void menu(String id, int px, int py, int minWidth, int avoidHeight, List<Item> items) {
         menu(id, px, py, minWidth, avoidHeight, items, false);
+    }
+
+    /** A menu that typing filters, as the command search. */
+    public void searchMenu(String id, int px, int py, int minWidth, List<Item> items) {
+        popup = null;
+        menu(id, px, py, minWidth, 0, items, true);
     }
 
     /** A menu at the mouse. */

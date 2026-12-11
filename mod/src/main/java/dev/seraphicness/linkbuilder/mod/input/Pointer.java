@@ -127,6 +127,19 @@ public final class Pointer {
             return null;
         }
         Vec3[] v = view();
+        if (dev.seraphicness.linkbuilder.mod.render.Ortho.on()) {
+            return v[0];
+        }
         return v[0].add(v[1].scale(ndcX)).add(v[2].scale(ndcY)).normalize();
+    }
+
+    /** In the orthographic view rays are parallel: they start where the cursor is on the camera's plane. */
+    static Vec3 orthoOffset() {
+        if (!editor || !dev.seraphicness.linkbuilder.mod.render.Ortho.on()) {
+            return Vec3.ZERO;
+        }
+        Vec3[] v = view();
+        double[] h = dev.seraphicness.linkbuilder.mod.render.Ortho.half();
+        return v[1].normalize().scale(ndcX * h[0]).add(v[2].normalize().scale(ndcY * h[1]));
     }
 }
