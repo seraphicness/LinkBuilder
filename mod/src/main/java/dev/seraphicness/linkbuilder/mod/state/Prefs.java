@@ -132,6 +132,10 @@ public final class Prefs {
     public Map<String, View> views = new LinkedHashMap<>();
     public Theme theme = new Theme();
     /** Collapsed sections of the editor panels (for this session). */
+    /** Folders of this computer shown in the asset library besides its own. */
+    public final java.util.List<String> assetFolders = new java.util.ArrayList<>();
+    /** Folders found by themselves (Litematica, WorldEdit, Axiom) that were taken off the library. */
+    public final java.util.Set<String> hiddenFolders = new java.util.HashSet<>();
     public final java.util.Set<String> closedSections = new java.util.HashSet<>(java.util.List.of("mask_rules", "own_files", "colors", "gradients", "inventory", "gmask", "e_props"));
     public Map<String, Panel> dock = defaultDock();
     /** Settings of the tools, see {@link Options}. */

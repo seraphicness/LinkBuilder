@@ -1023,9 +1023,6 @@ final class EditorPanels {
     }
 
     private void edit() {
-        if (ui.section("studio", Lang.t("studio.title"))) {
-            studioSection();
-        }
         if (ui.section("selection", Lang.t("editor.selection"))) {
             selection();
         }
@@ -1049,6 +1046,9 @@ final class EditorPanels {
         }
         if (ui.section("properties", Lang.t("ui.blocks_and_biome"))) {
             properties();
+        }
+        if (ui.section("studio", Lang.t("studio.title"))) {
+            studioSection();
         }
     }
 
@@ -1387,9 +1387,6 @@ final class EditorPanels {
         if (ui.section("brush", Lang.t("tool.brush"))) {
             brush(BRUSH_ACTIONS);
         }
-        if (ui.section("brush_feel", Lang.t("studio.brush_feel"))) {
-            brushFeel();
-        }
         if (ui.section("quick", Lang.t("tool.quick"))) {
             quick();
         }
@@ -1425,6 +1422,9 @@ final class EditorPanels {
         }
         if (ui.section("shade", Lang.t("autoshade.autoshade"))) {
             autoshade();
+        }
+        if (ui.section("brush_feel", Lang.t("studio.brush_feel"))) {
+            brushFeel();
         }
     }
 
@@ -2038,59 +2038,14 @@ final class EditorPanels {
         if (ui.section("asset_cats", Lang.t("asset.categories"))) {
             assets.categories();
         }
-        if (ui.section("files", Lang.t("ui.files"))) {
-            text("bp_filter", "", "", Lang.t("editor.search"));
-            ui.buttons(new Button(Icon.REFRESH, Lang.t("editor.list"), () -> act("blueprint_list", args().put("filter", f("bp_filter", ""))), false));
-            ui.list("blueprints", s.listing("blueprints"), 44, Math.max(200, ui.heightLeft() - 330), Lang.t("ui.empty"),
-                    r -> r.get("name") + "  " + r.getOrDefault("size", "") + "  " + r.getOrDefault("author", ""), r -> f("bp_name", "").equals(r.get("name")),
-                    (r, x, y) -> {
-                        if (!BlueprintThumb.has(r)) {
-                            return 0;
-                        }
-                        if (ui.visible(x, y, 40, 44)) {
-                            var pose = ui.graphics().pose();
-                            pose.pushMatrix();
-                            pose.translate(x - 4, y + 2);
-                            pose.scale(2.5f, 2.5f);
-                            BlueprintThumb.draw(ui.graphics(), r, 0, 0);
-                            pose.popMatrix();
-                        }
-                        return 44;
-                    }, (r, n) -> {
-                        fields.put("bp_name", r.get("name"));
-                        fields.put("bp_tags", r.getOrDefault("tags", ""));
-                        fields.put("bp_desc", r.getOrDefault("description", ""));
-                        if (n == 2) {
-                            load();
-                        }
-                    });
-            text("bp_name", Lang.t("editor.name"), "", "");
-            text("bp_tags", Lang.t("ui.tags"), "", Lang.t("editor.tags_comma"));
-            text("bp_desc", Lang.t("editor.description"), "", "");
-            ui.checks(box("bp_over", Lang.t("editor.overwrite"), false));
-            ui.buttons(b(Lang.t("editor.load"), this::load),
-                    b(Lang.t("editor.save_clipboard"), () -> act("blueprint_save", args().put("name", f("bp_name", "")).put("tags", f("bp_tags", ""))
-                            .put("description", f("bp_desc", "")).put("overwrite", flag("bp_over", false)))),
-                    b(Lang.t("editor.export_schem"), () -> act("schematic_export", fileArgs("schem"))),
-                    b(Lang.t("editor.export_nbt"), () -> act("schematic_export", fileArgs("nbt"))),
-                    b(Lang.t("editor.edit_tags"), () -> act("blueprint_tag", args().put("name", f("bp_name", "")).put("tags", f("bp_tags", ""))
-                            .put("description", f("bp_desc", "")))),
-                    b(Lang.t("files.open"), LocalFiles::chooseSchematic), b(Lang.t("files.save_as", "schem"), () -> LocalFiles.save("schem", false)),
-                    b(Lang.t("files.save_as", "nbt"), () -> LocalFiles.save("nbt", false)), b(Lang.t("files.save_as", "lbp"), () -> LocalFiles.save("lbp", false)),
-                    b(Lang.t("files.csv"), () -> LocalFiles.save("csv", true)),
-                    new Button(Icon.DELETE, Lang.t("editor.delete"), () -> act(isSchematic(f("bp_name", "")) ? "schematic_delete" : "blueprint_delete",
-                            args().put("name", f("bp_name", ""))), false));
+        if (ui.section("asset_folders", Lang.t("asset.folders"))) {
+            assets.folders();
         }
-        if (ui.section("own_files", Lang.t("files.own"))) {
-            text("own_name", Lang.t("editor.name"), "", "");
-            ui.buttons(b(Lang.t("editor.save_clipboard"), () -> LocalFiles.saveOwn(f("own_name", ""))),
-                    new Button(Icon.FOLDER, Lang.t("files.folder"), () -> com.mojang.blaze3d.Blaze3D.openPath(LocalFiles.own()), false));
-            ui.list("own_files", LocalFiles.ownFiles(), Ui.ROW, 160, Lang.t("ui.empty"), p -> p.getFileName().toString(), p -> false, null, (p, n) -> {
-                if (n == 2) {
-                    LocalFiles.upload(p);
-                }
-            });
-            ui.note(Lang.t("files.own_note"));
+        if (ui.section("clip_history", Lang.t("cliphist.title"))) {
+            clipHistory();
+        }
+        if (ui.section("files", Lang.t("files.server"))) {
+            serverFiles();
         }
         if (ui.section("snapshots", Lang.t("ui.snapshots"))) {
             snapshots();
@@ -2117,8 +2072,143 @@ final class EditorPanels {
     }
 
     private void load() {
-        s.placeAfter = s.action(isSchematic(f("bp_name", "")) ? "schematic_import" : "blueprint_load", args().put("name", f("bp_name", "")));
-        s.placeAt = aim();
+        load(f("bp_name", ""), true);
+    }
+
+    /** Into the clipboard; with {@code place} the blocks then float where the mouse points. */
+    private void load(String name, boolean place) {
+        int id = s.action(isSchematic(name) ? "schematic_import" : "blueprint_load", args().put("name", name));
+        if (place) {
+            s.placeAfter = id;
+            s.placeAt = aim();
+        }
+    }
+
+    private void pick(Map<String, String> r) {
+        fields.put("bp_name", r.get("name"));
+        fields.put("bp_tags", r.getOrDefault("tags", ""));
+        fields.put("bp_desc", r.getOrDefault("description", ""));
+    }
+
+    private boolean serverListed;
+
+    /** Blueprints and schematics kept on the server: pick, paste, save, export. */
+    private void serverFiles() {
+        if (!serverListed) {
+            serverListed = true;
+            s.action("blueprint_list", args());
+        }
+        text("bp_filter", "", "", Lang.t("files.server_search"));
+        String q = f("bp_filter", "").toLowerCase(Locale.ROOT).trim();
+        List<Map<String, String>> rows = s.listing("blueprints").stream()
+                .filter(r -> q.isEmpty() || (r.get("name") + " " + r.getOrDefault("tags", "") + " " + r.getOrDefault("description", "") + " "
+                        + r.getOrDefault("format", "")).toLowerCase(Locale.ROOT).contains(q)).toList();
+        ui.list("blueprints", rows, 44, Math.max(200, Math.min(420, ui.heightLeft() - 260)), Lang.t("files.server_empty"),
+                r -> r.get("name") + "   " + r.getOrDefault("size", "") + "   " + r.getOrDefault("format", "") + (r.getOrDefault("author", "").isEmpty() ? "" : "   " + r.get("author")),
+                r -> f("bp_name", "").equals(r.get("name")),
+                (r, x, y) -> {
+                    if (!BlueprintThumb.has(r)) {
+                        return 0;
+                    }
+                    if (ui.visible(x, y, 40, 44)) {
+                        var pose = ui.graphics().pose();
+                        pose.pushMatrix();
+                        pose.translate(x - 4, y + 2);
+                        pose.scale(2.5f, 2.5f);
+                        BlueprintThumb.draw(ui.graphics(), r, 0, 0);
+                        pose.popMatrix();
+                    }
+                    return 44;
+                }, (r, n) -> {
+                    pick(r);
+                    if (n == 2) {
+                        load();
+                    }
+                }, r -> {
+                    String name = r.get("name");
+                    return List.of(Ui.Item.of(Lang.t("files.paste_here"), () -> {
+                                pick(r);
+                                load(name, true);
+                            }), Ui.Item.of(Lang.t("files.to_clipboard"), () -> {
+                                pick(r);
+                                load(name, false);
+                            }), Ui.Item.LINE,
+                            Ui.Item.of(Lang.t("files.to_pc", "schem"), () -> {
+                                load(name, false);
+                                LocalFiles.save("schem", false);
+                            }), Ui.Item.of(Lang.t("files.to_library"), () -> {
+                                load(name, false);
+                                saveToLibrary(name);
+                            }), Ui.Item.LINE,
+                            Ui.Item.of(Lang.t("editor.delete"), () -> act(isSchematic(name) ? "schematic_delete" : "blueprint_delete", args().put("name", name))));
+                });
+        ui.note(Lang.t("files.server_hint"));
+        ui.buttons(new Button(Icon.PASTE, Lang.t("files.paste_here"), this::load, false, false),
+                new Button(Icon.COPY, Lang.t("files.to_clipboard"), () -> load(f("bp_name", ""), false), false),
+                new Button(Icon.REFRESH, Lang.t("editor.refresh"), () -> act("blueprint_list", args()), false),
+                new Button(Icon.DELETE, Lang.t("editor.delete"), () -> act(isSchematic(f("bp_name", "")) ? "schematic_delete" : "blueprint_delete",
+                        args().put("name", f("bp_name", ""))), false));
+        ui.note(Lang.t("files.save_clipboard_as"));
+        text("bp_name", Lang.t("editor.name"), "", "");
+        text("bp_tags", Lang.t("ui.tags"), "", Lang.t("editor.tags_comma"));
+        text("bp_desc", Lang.t("editor.description"), "", "");
+        ui.checks(box("bp_over", Lang.t("editor.overwrite"), false));
+        ui.buttons(new Button(Icon.UPLOAD, Lang.t("files.save_blueprint"), () -> act("blueprint_save", args().put("name", f("bp_name", "")).put("tags", f("bp_tags", ""))
+                        .put("description", f("bp_desc", "")).put("overwrite", flag("bp_over", false))), false),
+                b(Lang.t("editor.edit_tags"), () -> act("blueprint_tag", args().put("name", f("bp_name", "")).put("tags", f("bp_tags", "")).put("description", f("bp_desc", "")))),
+                b(Lang.t("editor.export_schem"), () -> act("schematic_export", fileArgs("schem"))), b(Lang.t("editor.export_nbt"), () -> act("schematic_export", fileArgs("nbt"))));
+        ui.note(Lang.t("files.clipboard_to_pc"));
+        ui.buttons(b(Lang.t("files.save_as", "schem"), () -> LocalFiles.save("schem", false)), b(Lang.t("files.save_as", "nbt"), () -> LocalFiles.save("nbt", false)),
+                b(Lang.t("files.save_as", "lbp"), () -> LocalFiles.save("lbp", false)), b(Lang.t("files.csv"), () -> LocalFiles.save("csv", true)),
+                new Button(Icon.FOLDER, Lang.t("files.open"), LocalFiles::chooseSchematic, false));
+    }
+
+    /** The clipboard as a new asset of the library. */
+    private void saveToLibrary(String name) {
+        List<String> cats = dev.seraphicness.linkbuilder.mod.asset.AssetLibrary.categories();
+        String base = name.replaceFirst("\\.[A-Za-z]+$", "");
+        dev.seraphicness.linkbuilder.mod.asset.AssetLibrary.create(cats.isEmpty() ? "" : cats.getFirst(), base, false, p -> s.notify(Lang.t("asset.imported", p.getFileName())));
+    }
+
+    private Object historyFor;
+
+    /** Earlier clipboards, kept by the server: paste one again. */
+    private void clipHistory() {
+        if (historyFor != s.clipboard) {
+            historyFor = s.clipboard;
+            s.action("clipboard_history", args());
+        }
+        List<Map<String, String>> rows = s.listing("clip_history");
+        java.time.format.DateTimeFormatter hm = java.time.format.DateTimeFormatter.ofPattern("HH:mm");
+        ui.list("clip_history", rows, Ui.ROW, 220, Lang.t("cliphist.empty"), r -> {
+            String what = Lang.t("cliphist.a_" + r.get("action"));
+            if (what.startsWith("cliphist.")) {
+                what = Lang.option(r.get("action"));
+            }
+            String when = hm.format(java.time.Instant.ofEpochMilli(Long.parseLong(r.getOrDefault("time", "0"))).atZone(java.time.ZoneId.systemDefault()));
+            return (Boolean.parseBoolean(r.get("current")) ? "● " : "   ") + when + "  " + what + (r.get("name").isEmpty() ? "" : " " + r.get("name"))
+                    + "   " + r.get("size") + "   " + Lang.t("cliphist.blocks", r.get("blocks"));
+        }, r -> Boolean.parseBoolean(r.get("current")), null, (r, n) -> {
+            if (n == 2) {
+                restoreClip(r, true);
+            }
+        }, r -> List.of(Ui.Item.of(Lang.t("files.paste_here"), () -> restoreClip(r, true)), Ui.Item.of(Lang.t("cliphist.make_current"), () -> restoreClip(r, false)),
+                Ui.Item.LINE, Ui.Item.of(Lang.t("files.to_pc", "schem"), () -> {
+                    restoreClip(r, false);
+                    LocalFiles.save("schem", false);
+                }), Ui.Item.of(Lang.t("files.to_library"), () -> {
+                    restoreClip(r, false);
+                    saveToLibrary(r.get("name").isEmpty() ? Lang.t("cliphist.title") : r.get("name"));
+                }), Ui.Item.LINE, Ui.Item.of(Lang.t("cliphist.forget"), () -> act("clipboard_forget", args().put("index", r.get("index"))))));
+        ui.note(Lang.t("cliphist.note"));
+    }
+
+    private void restoreClip(Map<String, String> r, boolean place) {
+        int id = s.action("clipboard_restore", args().put("index", r.get("index")));
+        if (place) {
+            s.placeAfter = id;
+            s.placeAt = aim();
+        }
     }
 
     private void displays() {

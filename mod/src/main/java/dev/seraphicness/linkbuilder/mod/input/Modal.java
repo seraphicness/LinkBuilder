@@ -159,11 +159,15 @@ public final class Modal {
     }
 
     private static int digit(int k) {
-        if (k >= InputConstants.KEY_0 && k <= InputConstants.KEY_9) {
-            return k - InputConstants.KEY_0;
+        // SDL scancodes: 1..9 then 0, on the number row and the keypad alike.
+        if (k == InputConstants.KEY_0 || k == InputConstants.KEY_NUMPAD0) {
+            return 0;
         }
-        if (k >= InputConstants.KEY_NUMPAD0 && k <= InputConstants.KEY_NUMPAD9) {
-            return k - InputConstants.KEY_NUMPAD0;
+        if (k >= InputConstants.KEY_1 && k <= InputConstants.KEY_9) {
+            return k - InputConstants.KEY_1 + 1;
+        }
+        if (k >= InputConstants.KEY_NUMPAD1 && k <= InputConstants.KEY_NUMPAD9) {
+            return k - InputConstants.KEY_NUMPAD1 + 1;
         }
         return -1;
     }

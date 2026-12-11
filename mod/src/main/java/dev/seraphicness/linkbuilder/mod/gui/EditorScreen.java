@@ -773,6 +773,31 @@ public final class EditorScreen extends Screen {
 
     // --------------------------------------------------------------------- input
 
+    /**
+     * Files dragged in from the system: a schematic floats where the mouse points, ready to be placed; a folder joins the
+     * asset library.
+     */
+    @Override
+    public void onFilesDrop(List<java.nio.file.Path> paths) {
+        boolean placed = false;
+        for (java.nio.file.Path p : paths) {
+            if (java.nio.file.Files.isDirectory(p)) {
+                dev.seraphicness.linkbuilder.mod.asset.AssetLibrary.addFolder(p);
+                ClientState.get().notify(Lang.t("asset.folder_added", p.getFileName()));
+            } else if (dev.seraphicness.linkbuilder.mod.net.LocalFiles.isSchematic(p)) {
+                // Only the first floats; the others go into the library to be picked later.
+                if (!placed) {
+                    placed = true;
+                    dev.seraphicness.linkbuilder.mod.net.LocalFiles.upload(p, true, PANELS.aim());
+                } else {
+                    dev.seraphicness.linkbuilder.mod.asset.AssetLibrary.copyIn(p, "");
+                }
+            } else {
+                ClientState.get().notify(Lang.t("files.not_schematic", p.getFileName()));
+            }
+        }
+    }
+
     @Override
     public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
         if (Pie.active()) {

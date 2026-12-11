@@ -139,6 +139,8 @@ public final class ClientState {
     /** Placements: existing blocks stay / blocks join by their shape / any angle; cutting also copies. */
     /** The request that loads a file into the clipboard: once it is done, the blocks float at {@link #placeAt}. */
     public int placeAfter = -1;
+    /** Runs once the request with this id has succeeded. */
+    public final java.util.Map<Integer, Runnable> afterSuccess = new java.util.HashMap<>();
     public BlockPos placeAt;
     public boolean placeKeep, placeMerge, freeRotation, cutCopies;
     /** Distance between stamps while dragging, in widths of the clipboard. */
@@ -476,6 +478,10 @@ public final class ClientState {
                 if (r.requestId() == scriptRequest) {
                     var line = java.util.regex.Pattern.compile(":(\\d+)[: ]").matcher(r.message());
                     scriptError = !r.success() && line.find() ? Integer.parseInt(line.group(1)) : 0;
+                }
+                Runnable then = afterSuccess.remove(r.requestId());
+                if (then != null && r.success()) {
+                    then.run();
                 }
                 if (r.requestId() == placeAfter) {
                     placeAfter = -1;

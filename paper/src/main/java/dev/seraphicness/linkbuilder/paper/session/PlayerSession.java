@@ -275,8 +275,72 @@ public final class PlayerSession {
         return clipboard;
     }
 
+    /** New contents: also kept in the clipboard history. */
     public void setClipboard(Clipboard c) {
         clipboard = c;
+        if (c != null) {
+            remember(c);
+        }
+    }
+
+    /** The same contents changed (turned, flipped, cleared): the history stays as it is. */
+    public void replaceClipboard(Clipboard c) {
+        clipboard = c;
+    }
+
+    /** One earlier clipboard; {@code label} is the action that made it and its file name, if any ("blueprint_load|house"). */
+    public record ClipEntry(Clipboard clip, String label, long time, int blocks) {
+    }
+
+    private static final int HISTORY = 12;
+    private static final long HISTORY_CELLS = 6L << 20, ENTRY_CELLS = 3L << 20;
+    private final Deque<ClipEntry> clipHistory = new ArrayDeque<>();
+    private volatile String clipLabel = "";
+
+    /** What the next clipboard comes from, set when an action starts. */
+    public void clipLabel(String label) {
+        clipLabel = label;
+    }
+
+    private synchronized void remember(Clipboard c) {
+        if (c.volume() > ENTRY_CELLS) {
+            return;
+        }
+        clipHistory.removeIf(e -> e.clip() == c);
+        clipHistory.addFirst(new ClipEntry(c, clipLabel, System.currentTimeMillis(), c.nonAirCount()));
+        long cells = 0;
+        int n = 0;
+        for (var it = clipHistory.iterator(); it.hasNext(); ) {
+            ClipEntry e = it.next();
+            cells += e.clip().volume();
+            if (++n > HISTORY || cells > HISTORY_CELLS) {
+                it.remove();
+            }
+        }
+    }
+
+    public synchronized List<ClipEntry> clipHistory() {
+        return List.copyOf(clipHistory);
+    }
+
+    /** Makes an earlier clipboard the current one again; {@code null} if there is no such entry. */
+    public synchronized Clipboard restoreClip(int index) {
+        List<ClipEntry> all = List.copyOf(clipHistory);
+        if (index < 0 || index >= all.size()) {
+            return null;
+        }
+        ClipEntry e = all.get(index);
+        clipHistory.remove(e);
+        clipHistory.addFirst(e);
+        clipboard = e.clip();
+        return clipboard;
+    }
+
+    public synchronized void forgetClip(int index) {
+        List<ClipEntry> all = List.copyOf(clipHistory);
+        if (index >= 0 && index < all.size()) {
+            clipHistory.remove(all.get(index));
+        }
     }
 
     /**

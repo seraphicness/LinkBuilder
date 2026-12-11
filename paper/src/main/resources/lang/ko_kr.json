@@ -42,6 +42,8 @@
   "clipboard.clipboard_transformed_xx_blocks": "클립보드 변형: X {0:.1f}° Y {1:.1f}° Z {2:.1f}°, {3:.2f}x{4:.2f}x{5:.2f} ({6}) → {7:,d} 블록",
   "clipboard.copied_blocks_furniture_entities": "복사: {0:,d} 블록, 가구 {1}, 엔티티 {2}",
   "clipboard.cut": "잘라내기",
+  "clipboard.history_none": "클립보드 기록 {0}번이 없습니다",
+  "clipboard.history_restored": "예전 클립보드를 다시 꺼냈습니다: 블록 {0}개",
   "clipboard.move_copy": "복제 이동",
   "clipboard.no_ground_found_to_scatter_on": "흩뿌릴 지면을 찾지 못했습니다.",
   "clipboard.paste": "붙여넣기",

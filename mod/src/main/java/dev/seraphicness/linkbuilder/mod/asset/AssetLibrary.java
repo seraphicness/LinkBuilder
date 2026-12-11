@@ -27,13 +27,39 @@ public final class AssetLibrary {
     public static final String EXTENSION = ".schem";
     private static final String TRASH = ".trash";
 
-    /** One asset file. */
-    public record Asset(Path file, String category, String name, long modified, long bytes) {
+    /**
+     * One asset file.
+     *
+     * @param external whether it lies in a folder of this computer outside the library (Litematica, WorldEdit, Axiom or
+     *                 one the player added): those files are only read, never moved or deleted from here
+     */
+    public record Asset(Path file, String category, String name, long modified, long bytes, boolean external) {
         /** What is dragged out of the library. */
         public String token() {
             return "asset:" + category + "/" + name;
         }
+
+        /** schem, litematic, bp, nbt, lbp … */
+        public String format() {
+            String n = file.getFileName().toString();
+            return n.substring(n.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
+        }
     }
+
+    /** A folder of this computer shown as a category. {@code auto}: found by itself, not added by the player. */
+    public record Folder(String label, Path path, boolean auto) {
+        public String category() {
+            return dev.seraphicness.linkbuilder.mod.gui.ui.Icon.FOLDER + " " + label;
+        }
+    }
+
+    /** The folders other mods keep schematics in, below the game folder. */
+    private static final String[][] KNOWN = { { "Litematica", "schematics" }, { "WorldEdit", "config/worldedit/schematics" },
+            { "Axiom", "axiom/blueprints" }, { "Axiom", "config/axiom/blueprints" } };
+    private static final int MAX_EXTERNAL = 4000;
+    private static List<Folder> folders = List.of();
+    private static long walked;
+    private static List<Asset> externalAssets = List.of();
 
     private static List<Asset> assets = List.of();
     private static List<String> categories = List.of();
@@ -72,9 +98,108 @@ public final class AssetLibrary {
         refresh(true);
     }
 
+    /** Every outside folder, found or added, that exists. */
+    public static List<Folder> folders() {
+        refresh(false);
+        return folders;
+    }
+
+    /** Also the ones the player took off, to bring them back. */
+    public static List<Folder> knownFolders() {
+        List<Folder> out = new ArrayList<>();
+        Path game = net.minecraft.client.Minecraft.getInstance().gameDirectory.toPath();
+        for (String[] k : KNOWN) {
+            Path p = game.resolve(k[1]);
+            if (Files.isDirectory(p) && out.stream().noneMatch(f -> f.label().equals(k[0]))) {
+                out.add(new Folder(k[0], p, true));
+            }
+        }
+        Path own = LocalFiles.own();
+        out.add(new Folder("LinkBuilder", own, true));
+        for (String s : Prefs.get().assetFolders) {
+            Path p = Path.of(s);
+            if (Files.isDirectory(p)) {
+                String label = p.getFileName() == null ? s : p.getFileName().toString();
+                while (true) {
+                    String l = label;
+                    if (out.stream().noneMatch(f -> f.label().equals(l))) {
+                        break;
+                    }
+                    label = label + "'";
+                }
+                out.add(new Folder(label, p, false));
+            }
+        }
+        return out;
+    }
+
+    public static boolean isFolderCategory(String category) {
+        return category.startsWith(dev.seraphicness.linkbuilder.mod.gui.ui.Icon.FOLDER + " ");
+    }
+
+    public static Folder folder(Asset a) {
+        return folders.stream().filter(f -> f.category().equals(a.category)).findFirst().orElse(null);
+    }
+
+    public static void addFolder(Path p) {
+        String s = p.toAbsolutePath().toString();
+        if (!Prefs.get().assetFolders.contains(s)) {
+            Prefs.get().assetFolders.add(s);
+        }
+        Prefs.get().hiddenFolders.remove(s);
+        Prefs.get().save();
+        walked = 0;
+        changed();
+    }
+
+    /** Takes a folder off the library; its files stay where they are. */
+    public static void removeFolder(Folder f) {
+        String s = f.path().toAbsolutePath().toString();
+        if (!Prefs.get().assetFolders.remove(s)) {
+            Prefs.get().hiddenFolders.add(s);
+        }
+        Prefs.get().save();
+        walked = 0;
+        changed();
+    }
+
+    public static void showFolder(Folder f) {
+        Prefs.get().hiddenFolders.remove(f.path().toAbsolutePath().toString());
+        Prefs.get().save();
+        walked = 0;
+        changed();
+    }
+
+    private static void walkFolders() {
+        List<Folder> shown = knownFolders().stream().filter(f -> !Prefs.get().hiddenFolders.contains(f.path().toAbsolutePath().toString())).toList();
+        List<Asset> found = new ArrayList<>();
+        for (Folder f : shown) {
+            int[] n = { 0 };
+            try (Stream<Path> all = Files.walk(f.path(), 5)) {
+                all.filter(p -> Files.isRegularFile(p) && LocalFiles.isSchematic(p) && !p.toString().contains(TRASH)).limit(MAX_EXTERNAL).forEach(p -> {
+                    try {
+                        String rel = f.path().relativize(p).toString().replace('\\', '/');
+                        found.add(new Asset(p, f.category(), rel.substring(0, rel.lastIndexOf('.')), Files.getLastModifiedTime(p).toMillis(), Files.size(p), true));
+                        n[0]++;
+                    } catch (IOException ignored) {
+                        // gone meanwhile
+                    }
+                });
+            } catch (IOException | java.io.UncheckedIOException e) {
+                LinkBuilderClient.LOGGER.warn("Could not list {}", f.path(), e);
+            }
+        }
+        folders = shown;
+        externalAssets = found;
+    }
+
     private static void refresh(boolean now) {
         if (!now && System.currentTimeMillis() - listed < 2000) {
             return;
+        }
+        if (now || System.currentTimeMillis() - walked > 15_000) {
+            walked = System.currentTimeMillis();
+            walkFolders();
         }
         listed = System.currentTimeMillis();
         Path root = root();
@@ -90,27 +215,28 @@ public final class AssetLibrary {
                 try (Stream<Path> files = Files.list(d)) {
                     for (Path f : files.filter(AssetLibrary::isAsset).toList()) {
                         String n = f.getFileName().toString();
-                        found.add(new Asset(f, cat, n.substring(0, n.lastIndexOf('.')), Files.getLastModifiedTime(f).toMillis(), Files.size(f)));
+                        found.add(new Asset(f, cat, n.substring(0, n.lastIndexOf('.')), Files.getLastModifiedTime(f).toMillis(), Files.size(f), false));
                     }
                 }
             }
             try (Stream<Path> loose = Files.list(root)) {
                 for (Path f : loose.filter(AssetLibrary::isAsset).toList()) {
                     String n = f.getFileName().toString();
-                    found.add(new Asset(f, "", n.substring(0, n.lastIndexOf('.')), Files.getLastModifiedTime(f).toMillis(), Files.size(f)));
+                    found.add(new Asset(f, "", n.substring(0, n.lastIndexOf('.')), Files.getLastModifiedTime(f).toMillis(), Files.size(f), false));
                 }
             }
         } catch (IOException e) {
             LinkBuilderClient.LOGGER.warn("Could not list {}", root, e);
         }
         found.sort(Comparator.comparing((Asset a) -> a.category).thenComparing(a -> a.name.toLowerCase(Locale.ROOT)));
+        found.addAll(externalAssets);
         assets = List.copyOf(found);
         categories = List.copyOf(cats);
     }
 
     private static boolean isAsset(Path f) {
         String n = f.getFileName().toString().toLowerCase(Locale.ROOT);
-        return Files.isRegularFile(f) && (n.endsWith(".schem") || n.endsWith(".schematic"));
+        return Files.isRegularFile(f) && LocalFiles.isSchematic(f);
     }
 
     public static Asset find(String token) {
@@ -170,17 +296,28 @@ public final class AssetLibrary {
 
     /** Copies schematic files of this computer into a category. */
     public static void importFile(String category) {
-        LocalFiles.open(Lang.t("files.schematics"), "schem;schematic", p -> {
-            String n = p.getFileName().toString();
-            Path to = free(category, n.substring(0, Math.max(1, n.lastIndexOf('.'))));
-            try {
-                Files.copy(p, to);
-                changed();
-                ClientState.get().notify(Lang.t("asset.imported", to.getFileName()));
-            } catch (IOException e) {
-                ClientState.get().notify(Lang.t("files.cannot_write", to.getFileName()));
-            }
-        });
+        LocalFiles.open(Lang.t("files.schematics"), LocalFiles.SCHEMATICS, p -> copyIn(p, category));
+    }
+
+    /** A copy of a file of this computer in a category of the library. */
+    public static Path copyIn(Path p, String category) {
+        String n = p.getFileName().toString();
+        String ext = n.substring(Math.max(0, n.lastIndexOf('.')));
+        Path d = folder(category);
+        String base = clean(n.substring(0, Math.max(1, n.lastIndexOf('.'))));
+        Path to = d.resolve(base + ext);
+        for (int i = 2; Files.exists(to); i++) {
+            to = d.resolve(base + " (" + i + ")" + ext);
+        }
+        try {
+            Files.copy(p, to);
+            changed();
+            ClientState.get().notify(Lang.t("asset.imported", to.getFileName()));
+            return to;
+        } catch (IOException e) {
+            ClientState.get().notify(Lang.t("files.cannot_write", to.getFileName()));
+            return null;
+        }
     }
 
     // ----------------------------------------------------------------- using
@@ -213,9 +350,13 @@ public final class AssetLibrary {
     }
 
     private static Asset moveTo(Asset a, Path dir, String name) {
-        Path to = dir.resolve(name + EXTENSION);
+        if (a.external) {
+            return a;
+        }
+        String ext = "." + a.format();
+        Path to = dir.resolve(name + ext);
         for (int i = 2; Files.exists(to); i++) {
-            to = dir.resolve(name + " (" + i + ")" + EXTENSION);
+            to = dir.resolve(name + " (" + i + ")" + ext);
         }
         try {
             Files.move(a.file, to);
@@ -230,7 +371,11 @@ public final class AssetLibrary {
     }
 
     public static Asset duplicate(Asset a) {
-        Path to = free(a.category, a.name);
+        if (a.external) {
+            return a;
+        }
+        Path schem = free(a.category, a.name);
+        Path to = schem.resolveSibling(schem.getFileName().toString().replaceFirst("\\.schem$", "." + a.format()));
         try {
             Files.copy(a.file, to);
             changed();
@@ -243,6 +388,9 @@ public final class AssetLibrary {
 
     /** Into {@code assets/.trash}, where it can still be found. */
     public static void delete(Asset a) {
+        if (a.external) {
+            return;
+        }
         Path trash = root().resolve(TRASH);
         try {
             Files.createDirectories(trash);

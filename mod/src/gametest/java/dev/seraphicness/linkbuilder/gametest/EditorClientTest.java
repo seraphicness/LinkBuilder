@@ -415,14 +415,19 @@ public final class EditorClientTest implements FabricClientGameTest {
         check("a boolean difference takes away where the other box is: " + block(405, y, 400) + " " + block(403, y, 400),
                 block(405, y, 400).contains("air") && block(403, y, 400).contains("andesite"));
         act("undo", ActionArgs.create());
+        // a bigger piece to sculpt: 7x7x7
+        act("select_box", ActionArgs.create().put("x1", 401).put("y1", y).put("z1", 398).put("x2", 407).put("y2", y + 6).put("z2", 404));
+        act("set", ActionArgs.create().put("pattern", "minecraft:andesite"));
         int undo = s.undoCount;
-        act("sculpt_field", ActionArgs.create().put("kind", "inflate").put("x", 404).put("y", y + 1).put("z", 401).put("radius", 3).put("strength", 1));
-        check("an inflate stroke runs: " + undo + " -> " + s.undoCount, s.undoCount == undo + 1);
+        act("sculpt_field", ActionArgs.create().put("kind", "inflate").put("x", 404).put("y", y + 3).put("z", 401).put("radius", 6).put("strength", 2));
+        check("an inflate stroke changes the piece: " + undo + " -> " + s.undoCount, s.undoCount == undo + 1);
         shot("st_7_inflate");
-        act("bisect", ActionArgs.create().put("mode", "remove_front").put("nx", 1).put("ny", 0).put("nz", 0).put("px", 404.5).put("py", y + 1.5).put("pz", 401.5)
+        undo = s.undoCount;
+        act("bisect", ActionArgs.create().put("mode", "remove_front").put("nx", 1).put("ny", 0).put("nz", 0).put("px", 404.5).put("py", y + 3.5).put("pz", 401.5)
                 .put("gap", 0));
         shot("st_8_bisect");
-        check("bisect leaves one half", s.undoCount == undo + 2);
+        check("bisect takes one half away: " + block(406, y + 3, 401) + " " + block(402, y + 3, 401),
+                s.undoCount == undo + 1 && block(406, y + 3, 401).contains("air") != block(402, y + 3, 401).contains("air"));
     }
 
     /** Shapes, the paste preview, rings, quick tools, features, snapshots and regeneration with the mouse. */

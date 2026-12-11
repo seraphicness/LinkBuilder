@@ -94,6 +94,7 @@ public final class ActionRegistry {
             });
             return;
         }
+        ctx.session().clipLabel(action + "|" + ctx.args().string("name", ""));
         ctx.ed().guard(ctx, () -> h.accept(ctx));
     }
 }

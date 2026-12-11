@@ -42,6 +42,8 @@
   "clipboard.clipboard_transformed_xx_blocks": "Clipboard transformed: X {0:.1f}° Y {1:.1f}° Z {2:.1f}°, {3:.2f}x{4:.2f}x{5:.2f} ({6}) → {7:,d} blocks",
   "clipboard.copied_blocks_furniture_entities": "Copied: {0:,d} blocks, {1} furniture, {2} entities",
   "clipboard.cut": "Cut",
+  "clipboard.history_none": "There is no clipboard {0} in the history",
+  "clipboard.history_restored": "Earlier clipboard back: {0} blocks",
   "clipboard.move_copy": "Move copy",
   "clipboard.no_ground_found_to_scatter_on": "No ground found to scatter on.",
   "clipboard.paste": "Paste",

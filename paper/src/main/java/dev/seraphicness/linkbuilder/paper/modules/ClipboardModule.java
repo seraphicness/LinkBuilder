@@ -57,7 +57,7 @@ public final class ClipboardModule {
             c.session().setPlacement(BuilderModule.placement(c).with(clip));
             ed.sync().placement(c.player(), c.session());
         } else {
-            c.session().setClipboard(clip);
+            c.session().replaceClipboard(clip);
             ed.sync().clipboard(c.player(), c.session());
         }
     }
@@ -92,8 +92,27 @@ public final class ClipboardModule {
             store(c, ed, clip);
             c.reply().ok(Tr.t("clipboard.clipboard_flipped_axis", axis.toUpperCase()), 0);
         });
+        r.register(cat, "clipboard_history", c -> {
+            history(c, ed);
+            c.reply().result(true, "", 0);
+        });
+        r.register(cat, "clipboard_restore", c -> {
+            int i = c.args().integer("index", 0);
+            Clipboard clip = c.session().restoreClip(i);
+            if (clip == null) {
+                throw new IllegalArgumentException(Tr.t("clipboard.history_none", i));
+            }
+            ed.sync().clipboard(c.player(), c.session());
+            history(c, ed);
+            c.reply().ok(Tr.t("clipboard.history_restored", clip.nonAirCount()), clip.volume());
+        });
+        r.register(cat, "clipboard_forget", c -> {
+            c.session().forgetClip(c.args().integer("index", 0));
+            history(c, ed);
+            c.reply().result(true, "", 0);
+        });
         r.register(cat, "clipboard_clear", c -> {
-            c.session().setClipboard(null);
+            c.session().replaceClipboard(null);
             ed.sync().clipboard(c.player(), c.session());
             c.reply().ok(Tr.t("clipboard.clipboard_cleared"), 0);
         });
@@ -102,6 +121,28 @@ public final class ClipboardModule {
         r.compute(cat, "paste_tiled", c -> tiled(c, ed));
         r.compute(cat, "paste_stamp", c -> stamp(c, ed));
         r.compute(cat, "scatter", c -> scatter(c, ed));
+    }
+
+    /** The clipboard history as the listing {@code clip_history}: newest first. */
+    private static void history(Ctx c, Editor ed) {
+        List<java.util.Map<String, String>> rows = new java.util.ArrayList<>();
+        Clipboard now = c.session().clipboard();
+        int i = 0;
+        for (var e : c.session().clipHistory()) {
+            String[] l = e.label().split("\\|", 2);
+            BlockPos s = e.clip().size();
+            java.util.Map<String, String> r = new java.util.LinkedHashMap<>();
+            r.put("index", String.valueOf(i++));
+            r.put("action", l[0]);
+            r.put("name", l.length > 1 ? l[1] : "");
+            r.put("size", s.x() + "x" + s.y() + "x" + s.z());
+            r.put("blocks", String.valueOf(e.blocks()));
+            r.put("time", String.valueOf(e.time()));
+            // The newest entry is the clipboard, perhaps turned since, unless it was cleared.
+            r.put("current", String.valueOf(now != null && i == 1));
+            rows.add(r);
+        }
+        ed.sync().listing(c.player(), "clip_history", rows);
     }
 
     // --------------------------------------------------------------------

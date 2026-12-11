@@ -76,8 +76,46 @@ public final class LocalFiles {
 
     // ------------------------------------------------------------ clipboard → server
 
+    /** Every kind of file the server can read into the clipboard. */
+    public static final String SCHEMATICS = "schem;schematic;nbt;lbp;litematic;bp";
+
     public static void chooseSchematic() {
-        open(Lang.t("files.schematics"), "schem;schematic;nbt;lbp", LocalFiles::upload);
+        open(Lang.t("files.schematics"), SCHEMATICS, LocalFiles::upload);
+    }
+
+    /** A folder of this computer. */
+    public static void chooseFolder(Consumer<Path> then) {
+        Minecraft mc = Minecraft.getInstance();
+        SDL_DialogFileCallback[] self = new SDL_DialogFileCallback[1];
+        self[0] = SDL_DialogFileCallback.create((user, files, which) -> {
+            long first = files == 0 ? 0 : MemoryUtil.memGetAddress(files);
+            String chosen = first == 0 ? null : MemoryUtil.memUTF8(first);
+            boolean failed = files == 0;
+            mc.execute(() -> {
+                self[0].free();
+                if (failed) {
+                    ClientState.get().notify(Lang.t("files.no_window"));
+                } else if (chosen != null) {
+                    then.accept(Path.of(chosen));
+                }
+            });
+        });
+        SDLDialog.SDL_ShowOpenFolderDialog(self[0], 0, mc.getWindow().handle(), (CharSequence) null, false);
+    }
+
+    /** Whether the server can read the file into the clipboard. */
+    public static boolean isSchematic(Path p) {
+        String n = p.getFileName().toString().toLowerCase(java.util.Locale.ROOT);
+        int dot = n.lastIndexOf('.');
+        return dot > 0 && java.util.Arrays.asList(SCHEMATICS.split(";")).contains(n.substring(dot + 1));
+    }
+
+    /** Into the clipboard, then {@code then} once the server has read it. */
+    public static void uploadThen(Path file, Runnable then) {
+        int id = upload(file, false, null);
+        if (id >= 0) {
+            ClientState.get().afterSuccess.put(id, then);
+        }
     }
 
     /** Loads the file into the server's clipboard; its blocks then float in front of the player. */
@@ -89,18 +127,18 @@ public final class LocalFiles {
      * @param place whether the blocks then float to be placed, or only go into the clipboard
      * @param at    where they float, {@code null} = in front of the player
      */
-    public static void upload(Path file, boolean place, dev.seraphicness.linkbuilder.common.math.BlockPos at) {
+    public static int upload(Path file, boolean place, dev.seraphicness.linkbuilder.common.math.BlockPos at) {
         ClientState s = ClientState.get();
         byte[] data;
         try {
             if (Files.size(file) > MAX_FILE) {
                 s.notify(Lang.t("files.too_large", MAX_FILE >> 20));
-                return;
+                return -1;
             }
             data = Files.readAllBytes(file);
         } catch (IOException e) {
             s.notify(Lang.t("files.cannot_read", file.getFileName()));
-            return;
+            return -1;
         }
         int parts = Math.max(1, (data.length + PART - 1) / PART), id = -1;
         for (int i = 0; i < parts; i++) {
@@ -108,13 +146,14 @@ public final class LocalFiles {
             id = s.action("clip_upload", ActionArgs.create().put("name", file.getFileName().toString()).put("part", i).put("parts", parts)
                     .put("data", Base64.getEncoder().encodeToString(part)));
             if (id < 0) {
-                return;
+                return -1;
             }
         }
         if (place) {
             s.placeAfter = id;
             s.placeAt = at != null ? at : BuilderInput.front();
         }
+        return id;
     }
 
     /** Asks the server for the clipboard or the selection as a file and writes it to {@code to}; {@code done} runs after. */
