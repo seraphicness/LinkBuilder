@@ -3,12 +3,14 @@ package dev.seraphicness.linkbuilder.paper.modules;
 import dev.seraphicness.linkbuilder.common.action.ActionArgs;
 import dev.seraphicness.linkbuilder.common.i18n.Tr;
 import dev.seraphicness.linkbuilder.common.math.BlockPos;
+import dev.seraphicness.linkbuilder.common.nbt.ForeignSchematics;
 import dev.seraphicness.linkbuilder.common.nbt.Nbt;
 import dev.seraphicness.linkbuilder.paper.clipboard.Clipboard;
 import dev.seraphicness.linkbuilder.paper.clipboard.SchematicIO;
 import dev.seraphicness.linkbuilder.paper.ops.ActionRegistry;
 import dev.seraphicness.linkbuilder.paper.ops.Ctx;
 import dev.seraphicness.linkbuilder.paper.ops.Editor;
+import dev.seraphicness.linkbuilder.paper.world.DataFix;
 import org.bukkit.block.data.BlockData;
 
 import java.io.ByteArrayOutputStream;
@@ -71,7 +73,8 @@ public final class TransferModule {
         UPLOADS.remove(id);
         byte[] bytes = u.data.toByteArray();
         ed.async(c, () -> {
-            Map<String, Object> root = Nbt.read(bytes);
+            // Litematica and Axiom files arrive converted to a Sponge schematic.
+            Map<String, Object> root = ForeignSchematics.read(bytes, DataFix.current());
             return root.containsKey("Anchor") ? BlueprintModule.decode(ed, root) : new SchematicIO(ed.codec()).read(root);
         }, res -> {
             Clipboard clip = res.clip();
