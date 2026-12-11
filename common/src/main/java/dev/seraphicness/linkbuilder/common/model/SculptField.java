@@ -39,7 +39,7 @@ public final class SculptField {
         return new Box(p, p).expand(r, r, r);
     }
 
-    /** The brushed cells: every cell within the radius, solid or not afterwards ({@code -1}... absent = air). */
+    /** The solid cells within the radius afterwards; cells of the radius left out are air. */
     public static VoxelGrid apply(VoxelGrid g, double[] c, double radius, double strength, Falloff f, Kind kind, double[] d) {
         double s = Math.clamp(strength, 0, 4);
         int reach = (int) Math.ceil(STEP * Math.max(1, s) * 2 + Math.abs(d[0]) + Math.abs(d[1]) + Math.abs(d[2])) + 2;
@@ -67,12 +67,12 @@ public final class SculptField {
                         continue;
                     }
                     double v = switch (kind) {
-                        case INFLATE -> field.blurred(x, y, z) + b * STEP;
-                        case DEFLATE -> field.blurred(x, y, z) - b * STEP;
-                        case BLOB -> field.blurred(x, y, z) + b * STEP * 2 * Math.sqrt(1 - t);
-                        case GRAB -> field.blurred(x - Math.min(1, b) * d[0], y - Math.min(1, b) * d[1], z - Math.min(1, b) * d[2]);
-                        case PINCH -> field.blurred(x + px * b * 0.5, y + py * b * 0.5, z + pz * b * 0.5);
-                        case CREASE -> field.blurred(x + px * b * 0.3, y + py * b * 0.3, z + pz * b * 0.3) - b * STEP * (1 - t);
+                        case INFLATE -> field.smooth(Math.min(1, b), x, y, z) + b * STEP;
+                        case DEFLATE -> field.smooth(Math.min(1, b), x, y, z) - b * STEP;
+                        case BLOB -> field.smooth(Math.min(1, b), x, y, z) + b * STEP * 2 * Math.sqrt(1 - t);
+                        case GRAB -> field.smooth(Math.min(1, b), x - Math.min(1, b) * d[0], y - Math.min(1, b) * d[1], z - Math.min(1, b) * d[2]);
+                        case PINCH -> field.smooth(Math.min(1, b), x + px * b * 0.5, y + py * b * 0.5, z + pz * b * 0.5);
+                        case CREASE -> field.smooth(Math.min(1, b), x + px * b * 0.3, y + py * b * 0.3, z + pz * b * 0.3) - b * STEP * (1 - t);
                     };
                     shape.set(x, y, z, v > 0 ? 0 : -2);
                 }
@@ -115,6 +115,12 @@ public final class SculptField {
                 }
             }
             return sum / 27;
+        }
+
+        /** The field at the point, blurred by {@code k} (0 = as it is, 1 = fully), so a light touch keeps thin walls. */
+        double smooth(double k, double x, double y, double z) {
+            double sharp = at(Geo.fl(x), Geo.fl(y), Geo.fl(z));
+            return sharp + k * (blurred(x, y, z) - sharp);
         }
     }
 }
