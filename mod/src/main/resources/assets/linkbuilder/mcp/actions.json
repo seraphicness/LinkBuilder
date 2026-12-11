@@ -1,0 +1,7392 @@
+{
+ "analyze": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "animated_rebuild": {
+  "category": "history",
+  "args": {
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "speed": {
+    "type": "integer",
+    "default": "40"
+   }
+  }
+ },
+ "annotation_add": {
+  "category": "utility",
+  "args": {
+   "billboard": {
+    "type": "string",
+    "default": "center"
+   },
+   "color": {
+    "type": "string",
+    "default": "#FFFF55"
+   },
+   "kind": {
+    "type": "string",
+    "default": "text"
+   },
+   "pitch": {
+    "type": "number",
+    "default": "0"
+   },
+   "points": {
+    "type": "points \"x,y,z;x,y,z;…\"",
+    "required": true
+   },
+   "px": {
+    "type": "number",
+    "default": "0"
+   },
+   "py": {
+    "type": "number",
+    "default": "0"
+   },
+   "pz": {
+    "type": "number",
+    "default": "0"
+   },
+   "shadow": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "text": {
+    "type": "string",
+    "required": true,
+    "default": ""
+   },
+   "width": {
+    "type": "number",
+    "default": "1"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "yaw": {
+    "type": "number",
+    "default": "0"
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "annotation_clear": {
+  "category": "utility",
+  "args": {}
+ },
+ "annotation_edit": {
+  "category": "utility",
+  "args": {
+   "id": {
+    "type": "string",
+    "required": true
+   },
+   "shadow": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "annotation_list": {
+  "category": "utility",
+  "args": {}
+ },
+ "annotation_remove": {
+  "category": "utility",
+  "args": {
+   "id": {
+    "type": "string",
+    "default": ""
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "autoshade": {
+  "category": "autoshade",
+  "args": {
+   "ao": {
+    "type": "number",
+    "default": "0.35"
+   },
+   "ao_radius": {
+    "type": "integer",
+    "default": "2"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "automatic": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "colors": {
+    "type": "string",
+    "default": ""
+   },
+   "contrast": {
+    "type": "number",
+    "default": "1"
+   },
+   "dither": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "flags": {
+    "type": "integer",
+    "default": "127"
+   },
+   "gi": {
+    "type": "number",
+    "default": "0.25"
+   },
+   "gi_rays": {
+    "type": "integer",
+    "default": "24"
+   },
+   "lights": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "combined"
+   },
+   "palette": {
+    "type": "string",
+    "required": true
+   },
+   "palette_filter": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "ray_length": {
+    "type": "integer",
+    "default": "24"
+   },
+   "sort": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "sun": {
+    "type": "number",
+    "default": "0.4"
+   },
+   "sun_pitch": {
+    "type": "number",
+    "default": "50"
+   },
+   "sun_yaw": {
+    "type": "number",
+    "default": "135"
+   }
+  }
+ },
+ "biome_info": {
+  "category": "info",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "here": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "x": {
+    "type": "flag",
+    "default": "player position"
+   },
+   "y": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "z": {
+    "type": "integer",
+    "default": "player position"
+   }
+  }
+ },
+ "biome_list": {
+  "category": "info",
+  "args": {
+   "quiet": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "blend": {
+  "category": "sculpt",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "amount": {
+    "type": "number",
+    "default": "0.5"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "copy_props": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "depth": {
+    "type": "integer",
+    "default": "1"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "limits": {
+    "type": "string",
+    "default": ""
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "noise": {
+    "type": "string",
+    "default": "defType"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "seed": {
+    "type": "integer",
+    "default": "1337"
+   },
+   "source": {
+    "type": "string",
+    "default": "active"
+   },
+   "spread": {
+    "type": "string",
+    "default": "share"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   },
+   "surface": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "threshold": {
+    "type": "number",
+    "default": "0"
+   },
+   "type_replace": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "block_colors": {
+  "category": "script",
+  "args": {
+   "blocks": {
+    "type": "string",
+    "required": true
+   },
+   "first": {
+    "type": "boolean",
+    "default": "true"
+   }
+  }
+ },
+ "blueprint_delete": {
+  "category": "blueprint",
+  "args": {
+   "name": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "blueprint_list": {
+  "category": "blueprint",
+  "args": {
+   "filter": {
+    "type": "string",
+    "default": ""
+   },
+   "kind": {
+    "type": "string",
+    "default": ""
+   },
+   "tag": {
+    "type": "string",
+    "default": ""
+   }
+  }
+ },
+ "blueprint_load": {
+  "category": "blueprint",
+  "args": {
+   "name": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "blueprint_save": {
+  "category": "blueprint",
+  "args": {
+   "name": {
+    "type": "string",
+    "required": true
+   },
+   "overwrite": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "blueprint_tag": {
+  "category": "blueprint",
+  "args": {
+   "description": {
+    "type": "string"
+   },
+   "name": {
+    "type": "string",
+    "required": true
+   },
+   "tags": {
+    "type": "string",
+    "default": ""
+   }
+  }
+ },
+ "break_block": {
+  "category": "operations",
+  "args": {
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "brush_select": {
+  "category": "selection",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "selmode": {
+    "type": "string",
+    "default": "replace"
+   }
+  }
+ },
+ "builder_smear": {
+  "category": "builder",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "dx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "dy": {
+    "type": "integer",
+    "default": "0"
+   },
+   "dz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "builder_stack": {
+  "category": "builder",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "nx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "ny": {
+    "type": "integer",
+    "default": "0"
+   },
+   "nz": {
+    "type": "integer",
+    "default": "0"
+   }
+  }
+ },
+ "butcher": {
+  "category": "worldedit",
+  "args": {
+   "ambient": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "animals": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "friendly": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "golems": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "named": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "npcs": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "pets": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "radius": {
+    "type": "integer",
+    "default": "-1"
+   },
+   "x": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "y": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "z": {
+    "type": "integer",
+    "default": "player position"
+   }
+  }
+ },
+ "calculate": {
+  "category": "info",
+  "args": {
+   "expression": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "center": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "chunk_info": {
+  "category": "info",
+  "args": {
+   "list": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "x": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "y": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "z": {
+    "type": "integer",
+    "default": "player position"
+   }
+  }
+ },
+ "clear": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "clip_download": {
+  "category": "blueprint",
+  "args": {
+   "format": {
+    "type": "string",
+    "default": "schem"
+   },
+   "name": {
+    "type": "string",
+    "default": "clipboard"
+   },
+   "source": {
+    "type": "string",
+    "default": ""
+   }
+  }
+ },
+ "clip_upload": {
+  "category": "blueprint",
+  "args": {
+   "data": {
+    "type": "string",
+    "required": true
+   },
+   "name": {
+    "type": "string",
+    "default": ""
+   },
+   "part": {
+    "type": "integer",
+    "default": "0"
+   },
+   "parts": {
+    "type": "integer",
+    "default": "1"
+   }
+  }
+ },
+ "clipboard_clear": {
+  "category": "clipboard",
+  "args": {}
+ },
+ "clipboard_flip": {
+  "category": "clipboard",
+  "args": {
+   "axis": {
+    "type": "string",
+    "default": "x"
+   },
+   "slot": {
+    "type": "string",
+    "default": ""
+   }
+  }
+ },
+ "clipboard_rotate": {
+  "category": "clipboard",
+  "args": {
+   "slot": {
+    "type": "string",
+    "default": ""
+   },
+   "turns": {
+    "type": "integer",
+    "default": "1"
+   }
+  }
+ },
+ "clipboard_transform": {
+  "category": "clipboard",
+  "args": {
+   "algorithm": {
+    "type": "string",
+    "default": "nearest"
+   },
+   "rx": {
+    "type": "number",
+    "default": "0"
+   },
+   "rz": {
+    "type": "number",
+    "default": "0"
+   },
+   "scale": {
+    "type": "number",
+    "default": "1"
+   },
+   "slot": {
+    "type": "string",
+    "default": ""
+   },
+   "sx": {
+    "type": "number",
+    "default": "s"
+   },
+   "sy": {
+    "type": "number",
+    "default": "s"
+   },
+   "sz": {
+    "type": "number",
+    "default": "s"
+   },
+   "yaw": {
+    "type": "number",
+    "default": "0"
+   }
+  }
+ },
+ "color_field": {
+  "category": "modify",
+  "args": {
+   "blocks": {
+    "type": "string",
+    "default": ""
+   },
+   "flags": {
+    "type": "integer",
+    "default": "127"
+   }
+  }
+ },
+ "cone": {
+  "category": "worldedit",
+  "args": {
+   "height": {
+    "type": "integer",
+    "default": "1"
+   },
+   "hollow": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "add"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "convert": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "pairs": {
+    "type": "string",
+    "required": true
+   },
+   "props": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "shape": {
+    "type": "boolean",
+    "default": "true"
+   }
+  }
+ },
+ "copy": {
+  "category": "clipboard",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "biomes": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "leave": {
+    "type": "string",
+    "default": "minecraft:air"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "x": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "y": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "z": {
+    "type": "integer",
+    "default": "player position"
+   }
+  }
+ },
+ "copy_state": {
+  "category": "builder",
+  "args": {
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "count": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "cut": {
+  "category": "clipboard",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "biomes": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "leave": {
+    "type": "string",
+    "default": "minecraft:air"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "x": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "y": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "z": {
+    "type": "integer",
+    "default": "player position"
+   }
+  }
+ },
+ "cylinder": {
+  "category": "worldedit",
+  "args": {
+   "height": {
+    "type": "integer",
+    "default": "1"
+   },
+   "hollow": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "add"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "deform": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "expression": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "diagnostics": {
+  "category": "admin",
+  "args": {}
+ },
+ "displace": {
+  "category": "sculpt",
+  "args": {
+   "amount": {
+    "type": "number",
+    "default": "4"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "noise": {
+    "type": "string",
+    "default": "defType"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "seed": {
+    "type": "integer",
+    "default": "1337"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   }
+  }
+ },
+ "display_command": {
+  "category": "display",
+  "args": {
+   "kind": {
+    "type": "string",
+    "default": "summon"
+   },
+   "radius": {
+    "type": "number",
+    "default": "8"
+   },
+   "uuid": {
+    "type": "string"
+   },
+   "x": {
+    "type": "number",
+    "default": "pl.getX()"
+   },
+   "y": {
+    "type": "number",
+    "default": "pl.getY()"
+   },
+   "z": {
+    "type": "number",
+    "default": "pl.getZ()"
+   }
+  }
+ },
+ "display_duplicate": {
+  "category": "display",
+  "args": {
+   "dx": {
+    "type": "number",
+    "default": "1"
+   },
+   "dy": {
+    "type": "number",
+    "default": "0"
+   },
+   "dz": {
+    "type": "number",
+    "default": "0"
+   },
+   "list_radius": {
+    "type": "number",
+    "default": "48"
+   },
+   "radius": {
+    "type": "number",
+    "default": "8"
+   },
+   "uuid": {
+    "type": "string"
+   },
+   "x": {
+    "type": "number",
+    "default": "pl.getX()"
+   },
+   "y": {
+    "type": "number",
+    "default": "pl.getY()"
+   },
+   "z": {
+    "type": "number",
+    "default": "pl.getZ()"
+   }
+  }
+ },
+ "display_edit": {
+  "category": "display",
+  "args": {
+   "block": {
+    "type": "string"
+   },
+   "item": {
+    "type": "string"
+   },
+   "list_radius": {
+    "type": "number",
+    "default": "48"
+   },
+   "radius": {
+    "type": "number",
+    "default": "8"
+   },
+   "text": {
+    "type": "string"
+   },
+   "uuid": {
+    "type": "string"
+   },
+   "x": {
+    "type": "number",
+    "default": "current"
+   },
+   "y": {
+    "type": "number",
+    "default": "current"
+   },
+   "z": {
+    "type": "number",
+    "default": "current"
+   }
+  }
+ },
+ "display_group": {
+  "category": "display",
+  "args": {
+   "list_radius": {
+    "type": "number",
+    "default": "48"
+   },
+   "radius": {
+    "type": "number",
+    "default": "8"
+   },
+   "range": {
+    "type": "number",
+    "default": "2"
+   },
+   "uuid": {
+    "type": "string"
+   },
+   "x": {
+    "type": "number",
+    "default": "pl.getX()"
+   },
+   "y": {
+    "type": "number",
+    "default": "pl.getY()"
+   },
+   "z": {
+    "type": "number",
+    "default": "pl.getZ()"
+   }
+  }
+ },
+ "display_list": {
+  "category": "display",
+  "args": {
+   "list_radius": {
+    "type": "number",
+    "default": "48"
+   }
+  }
+ },
+ "display_remove": {
+  "category": "display",
+  "args": {
+   "list_radius": {
+    "type": "number",
+    "default": "48"
+   },
+   "radius": {
+    "type": "number",
+    "default": "8"
+   },
+   "uuid": {
+    "type": "string"
+   },
+   "x": {
+    "type": "number",
+    "default": "pl.getX()"
+   },
+   "y": {
+    "type": "number",
+    "default": "pl.getY()"
+   },
+   "z": {
+    "type": "number",
+    "default": "pl.getZ()"
+   }
+  }
+ },
+ "display_spawn": {
+  "category": "display",
+  "args": {
+   "block": {
+    "type": "string",
+    "default": "minecraft:stone"
+   },
+   "item": {
+    "type": "string",
+    "default": "minecraft:diamond"
+   },
+   "list_radius": {
+    "type": "number",
+    "default": "48"
+   },
+   "text": {
+    "type": "string",
+    "default": "Tr.t(\"display.text\")"
+   },
+   "type": {
+    "type": "string",
+    "default": "block"
+   },
+   "x": {
+    "type": "number",
+    "default": "pl.getX()"
+   },
+   "y": {
+    "type": "number",
+    "default": "pl.getY()"
+   },
+   "z": {
+    "type": "number",
+    "default": "pl.getZ()"
+   }
+  }
+ },
+ "display_ungroup": {
+  "category": "display",
+  "args": {
+   "list_radius": {
+    "type": "number",
+    "default": "48"
+   },
+   "radius": {
+    "type": "number",
+    "default": "8"
+   },
+   "uuid": {
+    "type": "string"
+   },
+   "x": {
+    "type": "number",
+    "default": "pl.getX()"
+   },
+   "y": {
+    "type": "number",
+    "default": "pl.getY()"
+   },
+   "z": {
+    "type": "number",
+    "default": "pl.getZ()"
+   }
+  }
+ },
+ "distort": {
+  "category": "sculpt",
+  "args": {
+   "amount": {
+    "type": "number",
+    "default": "3"
+   },
+   "amount_x": {
+    "type": "number",
+    "default": "amp"
+   },
+   "amount_y": {
+    "type": "number",
+    "default": "amp"
+   },
+   "amount_z": {
+    "type": "number",
+    "default": "amp"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "each_axis": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "noise": {
+    "type": "string",
+    "default": "defType"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "seed": {
+    "type": "integer",
+    "default": "1337"
+   },
+   "smooth_edges": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   }
+  }
+ },
+ "drain": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "drain_near": {
+  "category": "worldedit",
+  "args": {
+   "radius": {
+    "type": "integer",
+    "default": "10"
+   },
+   "waterlogged": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "edit_limit": {
+  "category": "history",
+  "args": {
+   "max": {
+    "type": "number",
+    "default": "-1"
+   }
+  }
+ },
+ "entity_copy": {
+  "category": "display",
+  "args": {
+   "uuid": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "entity_item": {
+  "category": "display",
+  "args": {}
+ },
+ "entity_paste": {
+  "category": "display",
+  "args": {}
+ },
+ "entity_place": {
+  "category": "display",
+  "args": {}
+ },
+ "erase_connected": {
+  "category": "builder",
+  "args": {
+   "limit": {
+    "type": "integer",
+    "default": "128"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "extrude": {
+  "category": "sculpt",
+  "args": {
+   "amount": {
+    "type": "integer",
+    "default": "1"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "dir": {
+    "type": "string",
+    "default": "up"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   }
+  }
+ },
+ "extrude_face": {
+  "category": "builder",
+  "args": {
+   "compare": {
+    "type": "string",
+    "default": "type"
+   },
+   "count": {
+    "type": "integer",
+    "default": "1"
+   },
+   "displace": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "face": {
+    "type": "string",
+    "required": true
+   },
+   "limit": {
+    "type": "integer",
+    "default": "4096"
+   },
+   "shrink": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "feature_list": {
+  "category": "generator",
+  "args": {
+   "quiet": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "feature_place": {
+  "category": "generator",
+  "args": {
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "id": {
+    "type": "string",
+    "required": true
+   },
+   "on": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "fill_air": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "fill_bottom": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "fill_gaps": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "passes": {
+    "type": "integer",
+    "default": "2"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "sides": {
+    "type": "integer",
+    "default": "4"
+   }
+  }
+ },
+ "fill_hole": {
+  "category": "worldedit",
+  "args": {
+   "depth": {
+    "type": "integer",
+    "default": "recursive ? Integer.MAX_VALUE : 1"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "integer",
+    "default": "10"
+   },
+   "recursive": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "fill_nearest": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "fill_top": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "fill_unreachable": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "pattern": {
+    "type": "string",
+    "default": "minecraft:stone"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "fix_fluid": {
+  "category": "worldedit",
+  "args": {
+   "fluid": {
+    "type": "string",
+    "default": "water"
+   },
+   "radius": {
+    "type": "integer",
+    "default": "10"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "floodfill": {
+  "category": "modify",
+  "args": {
+   "corners": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "down": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "horizontal": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "limit": {
+    "type": "integer",
+    "default": "1000"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "up": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "flora": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "density": {
+    "type": "number",
+    "default": "10"
+   },
+   "pattern": {
+    "type": "string"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "fluid_ball": {
+  "category": "fluid",
+  "args": {
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere"
+   },
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "fill_edges": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "fluid": {
+    "type": "string",
+    "default": "water"
+   },
+   "infinite": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "length": {
+    "type": "integer",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "quality": {
+    "type": "integer",
+    "default": "4"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3"
+   },
+   "remove_loose": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "support": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "waterlog": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "fluid_fill": {
+  "category": "fluid",
+  "args": {
+   "fluid": {
+    "type": "string",
+    "default": "water"
+   },
+   "radius": {
+    "type": "integer",
+    "default": "32"
+   },
+   "waterlog": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "fly_speed": {
+  "category": "camera",
+  "args": {
+   "speed": {
+    "type": "number",
+    "default": "0.1"
+   }
+  }
+ },
+ "forest": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "density": {
+    "type": "number",
+    "default": "5"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "type": {
+    "type": "string",
+    "default": "tree"
+   }
+  }
+ },
+ "furniture_place": {
+  "category": "operations",
+  "args": {
+   "id": {
+    "type": "string",
+    "required": true
+   },
+   "variant": {
+    "type": "string",
+    "default": ""
+   },
+   "x": {
+    "type": "number",
+    "default": "loc.getX()"
+   },
+   "y": {
+    "type": "number",
+    "default": "loc.getY()"
+   },
+   "yaw": {
+    "type": "number",
+    "default": "0"
+   },
+   "z": {
+    "type": "number",
+    "default": "loc.getZ()"
+   }
+  }
+ },
+ "furniture_remove": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "gamemode": {
+  "category": "builder",
+  "args": {
+   "mode": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "generate": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "expression": {
+    "type": "string",
+    "required": true
+   },
+   "hollow": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "add"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "generate_biome": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "biome": {
+    "type": "string",
+    "required": true
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "expression": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "give_blocks": {
+  "category": "builder",
+  "args": {
+   "blocks": {
+    "type": "string",
+    "required": true
+   },
+   "slot": {
+    "type": "integer",
+    "default": "0"
+   }
+  }
+ },
+ "global_mask": {
+  "category": "selection",
+  "args": {
+   "mask": {
+    "type": "string",
+    "default": ""
+   }
+  }
+ },
+ "gradient": {
+  "category": "sculpt",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "axis": {
+    "type": "string",
+    "default": "y"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "copy_props": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "dither": {
+    "type": "string",
+    "default": "bayer"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "only_solid": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   },
+   "type_replace": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "gravity": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "green": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "coarse": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "grow": {
+  "category": "sculpt",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "neighbours": {
+    "type": "integer",
+    "default": "1"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   }
+  }
+ },
+ "height_cone": {
+  "category": "terrain",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "height": {
+    "type": "number",
+    "default": "ctr.y()"
+   },
+   "only_raise": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "slope": {
+    "type": "number",
+    "default": "1"
+   }
+  }
+ },
+ "height_flatten": {
+  "category": "terrain",
+  "args": {
+   "direction": {
+    "type": "string",
+    "default": "both"
+   }
+  }
+ },
+ "height_lower": {
+  "category": "terrain",
+  "args": {
+   "amount": {
+    "type": "number",
+    "default": "1"
+   }
+  }
+ },
+ "height_plane": {
+  "category": "terrain",
+  "args": {
+   "points": {
+    "type": "points \"x,y,z;x,y,z;…\""
+   }
+  }
+ },
+ "height_raise": {
+  "category": "terrain",
+  "args": {
+   "amount": {
+    "type": "number",
+    "default": "1"
+   }
+  }
+ },
+ "height_slope": {
+  "category": "terrain",
+  "args": {
+   "type": {
+    "type": "string",
+    "default": "plane"
+   },
+   "x1": {
+    "type": "number",
+    "default": "0"
+   },
+   "x2": {
+    "type": "number",
+    "default": "0"
+   },
+   "y1": {
+    "type": "number",
+    "default": "0"
+   },
+   "y2": {
+    "type": "number",
+    "default": "0"
+   },
+   "z1": {
+    "type": "number",
+    "default": "0"
+   },
+   "z2": {
+    "type": "number",
+    "default": "0"
+   }
+  }
+ },
+ "height_smooth": {
+  "category": "terrain",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "kernel": {
+    "type": "integer",
+    "default": "2"
+   },
+   "passes": {
+    "type": "integer",
+    "default": "1"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "heightmap_image": {
+  "category": "terrain",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "image": {
+    "type": "string",
+    "required": true
+   },
+   "mode": {
+    "type": "string",
+    "default": "set"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "scale": {
+    "type": "number",
+    "default": "b.sizeY()"
+   }
+  }
+ },
+ "heightmap_list": {
+  "category": "terrain",
+  "args": {}
+ },
+ "history_clear": {
+  "category": "history",
+  "args": {}
+ },
+ "history_list": {
+  "category": "history",
+  "args": {}
+ },
+ "history_preview": {
+  "category": "history",
+  "args": {
+   "index": {
+    "type": "integer",
+    "default": "1"
+   }
+  }
+ },
+ "hollow": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "pattern": {
+    "type": "string",
+    "default": "minecraft:air"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "thickness": {
+    "type": "integer",
+    "default": "1"
+   }
+  }
+ },
+ "invulnerable": {
+  "category": "world",
+  "args": {}
+ },
+ "lasso_screen": {
+  "category": "selection",
+  "args": {
+   "depth": {
+    "type": "integer",
+    "default": "1"
+   },
+   "eye": {
+    "type": "points \"x,y,z;x,y,z;…\""
+   },
+   "forward": {
+    "type": "points \"x,y,z;x,y,z;…\""
+   },
+   "non_solid": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "points": {
+    "type": "points \"x,y,z;x,y,z;…\""
+   },
+   "range": {
+    "type": "number",
+    "default": "192"
+   },
+   "right": {
+    "type": "points \"x,y,z;x,y,z;…\""
+   },
+   "selmode": {
+    "type": "string",
+    "default": "replace"
+   },
+   "up": {
+    "type": "points \"x,y,z;x,y,z;…\""
+   }
+  }
+ },
+ "lasso_select": {
+  "category": "selection",
+  "args": {
+   "depth": {
+    "type": "integer",
+    "default": "0"
+   },
+   "points": {
+    "type": "points \"x,y,z;x,y,z;…\""
+   },
+   "selmode": {
+    "type": "string",
+    "default": "replace"
+   }
+  }
+ },
+ "magic_select": {
+  "category": "selection",
+  "args": {
+   "diagonal": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "down": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "horizontal": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "limit": {
+    "type": "integer",
+    "default": "Integer.MAX_VALUE"
+   },
+   "mask": {
+    "type": "string",
+    "required": true
+   },
+   "match": {
+    "type": "string",
+    "default": "type"
+   },
+   "radius": {
+    "type": "integer",
+    "default": "64"
+   },
+   "range": {
+    "type": "integer",
+    "default": "1"
+   },
+   "selmode": {
+    "type": "string",
+    "default": "replace"
+   },
+   "surface": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "up": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "marker_add": {
+  "category": "marker",
+  "args": {
+   "data": {
+    "type": "string",
+    "default": ""
+   },
+   "list_radius": {
+    "type": "number",
+    "default": "96"
+   },
+   "name": {
+    "type": "string",
+    "default": "marker"
+   },
+   "tags": {
+    "type": "string",
+    "default": ""
+   },
+   "x": {
+    "type": "integer",
+    "default": "0",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "default": "0",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "default": "0",
+    "required": true
+   }
+  }
+ },
+ "marker_edit": {
+  "category": "marker",
+  "args": {
+   "data": {
+    "type": "string",
+    "default": ""
+   },
+   "list_radius": {
+    "type": "number",
+    "default": "96"
+   },
+   "name": {
+    "type": "string"
+   },
+   "radius": {
+    "type": "number",
+    "default": "4"
+   },
+   "tags": {
+    "type": "string",
+    "default": ""
+   },
+   "uuid": {
+    "type": "string"
+   },
+   "x": {
+    "type": "number",
+    "default": "current"
+   },
+   "y": {
+    "type": "number",
+    "default": "current"
+   },
+   "z": {
+    "type": "number",
+    "default": "current"
+   }
+  }
+ },
+ "marker_list": {
+  "category": "marker",
+  "args": {
+   "list_radius": {
+    "type": "number",
+    "default": "96"
+   }
+  }
+ },
+ "marker_remove": {
+  "category": "marker",
+  "args": {
+   "list_radius": {
+    "type": "number",
+    "default": "96"
+   },
+   "radius": {
+    "type": "number",
+    "default": "4"
+   },
+   "uuid": {
+    "type": "string"
+   },
+   "x": {
+    "type": "number",
+    "default": "0"
+   },
+   "y": {
+    "type": "number",
+    "default": "0"
+   },
+   "z": {
+    "type": "number",
+    "default": "0"
+   }
+  }
+ },
+ "melt": {
+  "category": "sculpt",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "deviation": {
+    "type": "number",
+    "default": "2"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   },
+   "threshold": {
+    "type": "number",
+    "default": "0.5"
+   }
+  }
+ },
+ "modify": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "props": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "modify_revolve": {
+  "category": "modify",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "angle": {
+    "type": "number",
+    "default": "360"
+   },
+   "count": {
+    "type": "integer",
+    "default": "4"
+   },
+   "cx": {
+    "type": "number",
+    "default": "0"
+   },
+   "cy": {
+    "type": "number",
+    "default": "0"
+   },
+   "cz": {
+    "type": "number",
+    "default": "0"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "tx": {
+    "type": "number",
+    "default": "0"
+   },
+   "ty": {
+    "type": "number",
+    "default": "0"
+   },
+   "type": {
+    "type": "string",
+    "default": "equidistant"
+   },
+   "tz": {
+    "type": "number",
+    "default": "0"
+   }
+  }
+ },
+ "modify_rotate": {
+  "category": "modify",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "angle": {
+    "type": "number",
+    "default": "360"
+   },
+   "count": {
+    "type": "integer",
+    "default": "4"
+   },
+   "cx": {
+    "type": "number",
+    "default": "0"
+   },
+   "cy": {
+    "type": "number",
+    "default": "0"
+   },
+   "cz": {
+    "type": "number",
+    "default": "0"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "tx": {
+    "type": "number",
+    "default": "0"
+   },
+   "ty": {
+    "type": "number",
+    "default": "0"
+   },
+   "type": {
+    "type": "string",
+    "default": "equidistant"
+   },
+   "tz": {
+    "type": "number",
+    "default": "0"
+   }
+  }
+ },
+ "modify_translate": {
+  "category": "modify",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "count": {
+    "type": "integer",
+    "default": "4"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "relative": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "tx": {
+    "type": "number",
+    "default": "0"
+   },
+   "ty": {
+    "type": "number",
+    "default": "0"
+   },
+   "tz": {
+    "type": "number",
+    "default": "0"
+   }
+  }
+ },
+ "modify_twist": {
+  "category": "modify",
+  "args": {
+   "angle": {
+    "type": "number",
+    "default": "90"
+   }
+  }
+ },
+ "morph": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "dilate": {
+    "type": "integer",
+    "default": "0"
+   },
+   "dilate_faces": {
+    "type": "integer",
+    "default": "3"
+   },
+   "erode": {
+    "type": "integer",
+    "default": "1"
+   },
+   "erode_faces": {
+    "type": "integer",
+    "default": "3"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "move": {
+  "category": "clipboard",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "copy": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "dx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "dy": {
+    "type": "integer",
+    "default": "0"
+   },
+   "dz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "leave": {
+    "type": "string",
+    "default": "minecraft:air"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   }
+  }
+ },
+ "naturalize": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "navigate": {
+  "category": "camera",
+  "args": {
+   "clearance": {
+    "type": "integer",
+    "default": "0"
+   },
+   "distance": {
+    "type": "integer",
+    "default": "1"
+   },
+   "to": {
+    "type": "string",
+    "required": true
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "noclip": {
+  "category": "camera",
+  "args": {
+   "client": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "value": {
+    "type": "boolean",
+    "default": "!s.noclip()"
+   }
+  }
+ },
+ "noise_paint": {
+  "category": "sculpt",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "axis": {
+    "type": "string",
+    "default": "y"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "copy_props": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "denoise": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "deviation": {
+    "type": "number",
+    "default": "1"
+   },
+   "dither": {
+    "type": "string",
+    "default": "bayer"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "fix_edges": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "flatten": {
+    "type": "number",
+    "default": "1"
+   },
+   "invert": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "limits": {
+    "type": "string",
+    "default": ""
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mask_y": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "meld": {
+    "type": "number",
+    "default": "1"
+   },
+   "mode": {
+    "type": "string",
+    "default": "stable"
+   },
+   "noise": {
+    "type": "string",
+    "default": "defType"
+   },
+   "noise_radius": {
+    "type": "number",
+    "default": "Math.max(1.5, r / 2)"
+   },
+   "only_solid": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "power": {
+    "type": "number",
+    "default": "1.5"
+   },
+   "radius": {
+    "type": "number",
+    "default": "4"
+   },
+   "ratio": {
+    "type": "number",
+    "default": "1"
+   },
+   "replace_solid": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "roughness": {
+    "type": "number",
+    "default": "0.35"
+   },
+   "seed": {
+    "type": "integer",
+    "default": "1337"
+   },
+   "spread": {
+    "type": "string",
+    "default": "share"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   },
+   "surface": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "threshold": {
+    "type": "number",
+    "default": "0"
+   },
+   "type_replace": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "outline": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "overlay": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "paint": {
+  "category": "sculpt",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "copy_props": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "depth": {
+    "type": "integer",
+    "default": "1"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "source": {
+    "type": "string",
+    "default": "active"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   },
+   "surface": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "type_replace": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "palette_sort": {
+  "category": "autoshade",
+  "args": {
+   "colors": {
+    "type": "string",
+    "default": ""
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "paste": {
+  "category": "clipboard",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "biomes": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "select": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "x": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "y": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "z": {
+    "type": "integer",
+    "default": "player position"
+   }
+  }
+ },
+ "paste_stamp": {
+  "category": "clipboard",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "random_flip": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "random_rotation": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "paste_tiled": {
+  "category": "clipboard",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "path": {
+  "category": "generate",
+  "args": {
+   "easing": {
+    "type": "string",
+    "default": "linear"
+   },
+   "ground": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "headroom": {
+    "type": "integer",
+    "default": "0"
+   },
+   "hollow": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "invert": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "loop": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "add"
+   },
+   "node_blocks": {
+    "type": "string",
+    "default": ""
+   },
+   "node_radius": {
+    "type": "string",
+    "default": ""
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "points": {
+    "type": "points \"x,y,z;x,y,z;…\""
+   },
+   "profile": {
+    "type": "string",
+    "default": "sphere"
+   },
+   "radius": {
+    "type": "number",
+    "default": "0"
+   },
+   "radius_end": {
+    "type": "number",
+    "default": "-1"
+   },
+   "sag": {
+    "type": "number",
+    "default": "0"
+   },
+   "slab": {
+    "type": "string"
+   },
+   "smooth": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "stairs": {
+    "type": "string",
+    "required": true
+   },
+   "type": {
+    "type": "string",
+    "default": "catmull_rom"
+   }
+  }
+ },
+ "place_block": {
+  "category": "operations",
+  "args": {
+   "auto": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "block": {
+    "type": "string",
+    "required": true
+   },
+   "face": {
+    "type": "string",
+    "default": "up"
+   },
+   "hx": {
+    "type": "number",
+    "default": "0.5"
+   },
+   "hy": {
+    "type": "number",
+    "default": "0"
+   },
+   "hz": {
+    "type": "number",
+    "default": "0.5"
+   },
+   "mirror_x": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mirror_y": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mirror_z": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "turns": {
+    "type": "integer",
+    "default": "0"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "placement_begin": {
+  "category": "builder",
+  "args": {
+   "biomes": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "source": {
+    "type": "string",
+    "default": "clipboard"
+   }
+  }
+ },
+ "placement_cancel": {
+  "category": "builder",
+  "args": {}
+ },
+ "placement_commit": {
+  "category": "builder",
+  "args": {
+   "again": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "biomes": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "leave": {
+    "type": "string",
+    "default": "minecraft:air"
+   },
+   "select": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "point_shape": {
+  "category": "generate",
+  "args": {
+   "columns": {
+    "type": "integer",
+    "default": "0"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "kind": {
+    "type": "string",
+    "required": true
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "add"
+   },
+   "param": {
+    "type": "number",
+    "default": "0"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "points": {
+    "type": "points \"x,y,z;x,y,z;…\""
+   },
+   "rows": {
+    "type": "string"
+   }
+  }
+ },
+ "pyramid": {
+  "category": "worldedit",
+  "args": {
+   "hollow": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "add"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "read_blocks": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "redo": {
+  "category": "history",
+  "args": {
+   "count": {
+    "type": "integer",
+    "default": "1"
+   }
+  }
+ },
+ "regen": {
+  "category": "restore",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "biomes": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "chunks": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "seed": {
+    "type": "string",
+    "default": ""
+   }
+  }
+ },
+ "remove_entities": {
+  "category": "worldedit",
+  "args": {
+   "radius": {
+    "type": "integer",
+    "default": "-1"
+   },
+   "type": {
+    "type": "string",
+    "required": true
+   },
+   "x": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "y": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "z": {
+    "type": "integer",
+    "default": "player position"
+   }
+  }
+ },
+ "replace": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "from": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "to": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "rock": {
+  "category": "sculpt",
+  "args": {
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "deviation": {
+    "type": "number",
+    "default": "1"
+   },
+   "flatten": {
+    "type": "number",
+    "default": "1"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "meld": {
+    "type": "number",
+    "default": "1"
+   },
+   "mode": {
+    "type": "string",
+    "default": "add"
+   },
+   "noise_radius": {
+    "type": "number",
+    "default": "Math.max(1.5, r / 2)"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "4"
+   },
+   "replace_solid": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "roughness": {
+    "type": "number",
+    "default": "0.35"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "roughen": {
+  "category": "sculpt",
+  "args": {
+   "amount": {
+    "type": "number",
+    "default": "0.35"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "faces": {
+    "type": "integer",
+    "default": "1"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   }
+  }
+ },
+ "scatter": {
+  "category": "clipboard",
+  "args": {
+   "chance": {
+    "type": "number",
+    "default": "1"
+   },
+   "count": {
+    "type": "integer",
+    "default": "10"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "foundation": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "foundation_block": {
+    "type": "string",
+    "default": "minecraft:dirt"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "random_flip": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "random_rotation": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "spacing": {
+    "type": "integer",
+    "default": "4"
+   }
+  }
+ },
+ "schematic_delete": {
+  "category": "blueprint",
+  "args": {
+   "name": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "schematic_export": {
+  "category": "blueprint",
+  "args": {
+   "format": {
+    "type": "string",
+    "default": "schem"
+   },
+   "name": {
+    "type": "string",
+    "required": true
+   },
+   "overwrite": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "schematic_import": {
+  "category": "blueprint",
+  "args": {
+   "name": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "script_delete": {
+  "category": "script",
+  "args": {
+   "name": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "script_list": {
+  "category": "script",
+  "args": {}
+ },
+ "script_run": {
+  "category": "script",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "script": {
+    "type": "string",
+    "required": true
+   },
+   "source": {
+    "type": "string"
+   }
+  }
+ },
+ "script_upload": {
+  "category": "script",
+  "args": {
+   "name": {
+    "type": "string",
+    "required": true
+   },
+   "source": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "sculpt_add": {
+  "category": "sculpt",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "copy_props": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "denoise": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "invert": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mask_y": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "power": {
+    "type": "number",
+    "default": "1.5"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   },
+   "type_replace": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "sculpt_remove": {
+  "category": "sculpt",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "copy_props": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "denoise": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "invert": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mask_y": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "power": {
+    "type": "number",
+    "default": "1.5"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   },
+   "type_replace": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "search_item": {
+  "category": "info",
+  "args": {
+   "query": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "select_bounding_box": {
+  "category": "selection",
+  "args": {}
+ },
+ "select_box": {
+  "category": "selection",
+  "args": {
+   "selmode": {
+    "type": "string",
+    "default": "replace"
+   },
+   "x1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "x2": {
+    "type": "integer",
+    "default": "0"
+   },
+   "y1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "y2": {
+    "type": "integer",
+    "default": "0"
+   },
+   "z1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "z2": {
+    "type": "integer",
+    "default": "0"
+   }
+  }
+ },
+ "select_chunk": {
+  "category": "selection",
+  "args": {
+   "selection": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "selmode": {
+    "type": "string",
+    "default": "replace"
+   },
+   "x": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "y": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "z": {
+    "type": "integer",
+    "default": "player position"
+   }
+  }
+ },
+ "select_clear": {
+  "category": "selection",
+  "args": {}
+ },
+ "select_distort": {
+  "category": "selection",
+  "args": {
+   "scale": {
+    "type": "number",
+    "default": "8"
+   },
+   "seed": {
+    "type": "integer",
+    "default": "1"
+   },
+   "strength": {
+    "type": "number",
+    "default": "2"
+   }
+  }
+ },
+ "select_expand": {
+  "category": "selection",
+  "args": {
+   "amount": {
+    "type": "integer",
+    "default": "1"
+   },
+   "face": {
+    "type": "string",
+    "default": "all"
+   }
+  }
+ },
+ "select_filter": {
+  "category": "selection",
+  "args": {
+   "mask": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "select_hull": {
+  "category": "selection",
+  "args": {}
+ },
+ "select_invert": {
+  "category": "selection",
+  "args": {}
+ },
+ "select_point": {
+  "category": "selection",
+  "args": {
+   "first": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "selmode": {
+    "type": "string",
+    "default": "replace"
+   },
+   "type": {
+    "type": "string"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "select_scale": {
+  "category": "selection",
+  "args": {
+   "x1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "x2": {
+    "type": "integer",
+    "default": "0"
+   },
+   "y1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "y2": {
+    "type": "integer",
+    "default": "0"
+   },
+   "z1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "z2": {
+    "type": "integer",
+    "default": "0"
+   }
+  }
+ },
+ "select_shift": {
+  "category": "selection",
+  "args": {
+   "dx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "dy": {
+    "type": "integer",
+    "default": "0"
+   },
+   "dz": {
+    "type": "integer",
+    "default": "0"
+   }
+  }
+ },
+ "select_smooth": {
+  "category": "selection",
+  "args": {
+   "deviation": {
+    "type": "number",
+    "default": "2"
+   },
+   "passes": {
+    "type": "integer",
+    "default": "1"
+   },
+   "threshold": {
+    "type": "number",
+    "default": "0.5"
+   }
+  }
+ },
+ "select_trim": {
+  "category": "selection",
+  "args": {
+   "mask": {
+    "type": "string",
+    "default": ""
+   }
+  }
+ },
+ "select_vertical": {
+  "category": "selection",
+  "args": {}
+ },
+ "selection_transform": {
+  "category": "clipboard",
+  "args": {
+   "algorithm": {
+    "type": "string",
+    "default": "nearest"
+   },
+   "dx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "dy": {
+    "type": "integer",
+    "default": "0"
+   },
+   "dz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "rx": {
+    "type": "number",
+    "default": "0"
+   },
+   "rz": {
+    "type": "number",
+    "default": "0"
+   },
+   "scale": {
+    "type": "number",
+    "default": "1"
+   },
+   "sx": {
+    "type": "number",
+    "default": "s"
+   },
+   "sy": {
+    "type": "number",
+    "default": "s"
+   },
+   "sz": {
+    "type": "number",
+    "default": "s"
+   },
+   "yaw": {
+    "type": "number",
+    "default": "0"
+   }
+  }
+ },
+ "set": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "set_biome": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "biome": {
+    "type": "string",
+    "required": true
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "vertical": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "set_state": {
+  "category": "operations",
+  "args": {
+   "block": {
+    "type": "string",
+    "required": true
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "shape": {
+  "category": "generate",
+  "args": {
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "melt": {
+    "type": "number",
+    "default": "0"
+   },
+   "mirror_x": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mirror_y": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mirror_z": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mode": {
+    "type": "string",
+    "default": "add"
+   },
+   "param": {
+    "type": "number",
+    "default": "0"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "pitch": {
+    "type": "number",
+    "default": "0"
+   },
+   "roll": {
+    "type": "number",
+    "default": "0"
+   },
+   "rx": {
+    "type": "number",
+    "default": "5"
+   },
+   "ry": {
+    "type": "number",
+    "default": "rx"
+   },
+   "rz": {
+    "type": "number",
+    "default": "rx"
+   },
+   "thickness": {
+    "type": "integer",
+    "default": "0"
+   },
+   "turns": {
+    "type": "integer",
+    "default": "0"
+   },
+   "type": {
+    "type": "string",
+    "required": true
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "yaw": {
+    "type": "number",
+    "default": "0"
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "shape_select": {
+  "category": "selection",
+  "args": {
+   "param": {
+    "type": "number",
+    "default": "0"
+   },
+   "pitch": {
+    "type": "number",
+    "default": "0"
+   },
+   "roll": {
+    "type": "number",
+    "default": "0"
+   },
+   "rx": {
+    "type": "number",
+    "default": "5"
+   },
+   "ry": {
+    "type": "number",
+    "default": "rx"
+   },
+   "rz": {
+    "type": "number",
+    "default": "rx"
+   },
+   "selmode": {
+    "type": "string",
+    "default": "replace"
+   },
+   "thickness": {
+    "type": "integer",
+    "default": "0"
+   },
+   "type": {
+    "type": "string",
+    "required": true
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "yaw": {
+    "type": "number",
+    "default": "0"
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "shatter": {
+  "category": "sculpt",
+  "args": {
+   "active": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "dims": {
+    "type": "string",
+    "default": "3d"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "seed": {
+    "type": "integer",
+    "default": "7"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   },
+   "width": {
+    "type": "number",
+    "default": "1"
+   }
+  }
+ },
+ "smear": {
+  "category": "sculpt",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "fx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "fy": {
+    "type": "integer",
+    "default": "0"
+   },
+   "fz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "4"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   }
+  }
+ },
+ "smooth": {
+  "category": "sculpt",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "deviation": {
+    "type": "number",
+    "default": "2"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "fix_edges": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "stable"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "ratio": {
+    "type": "number",
+    "default": "1"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   }
+  }
+ },
+ "snapshot_create": {
+  "category": "restore",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "name": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "whole": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "snapshot_delete": {
+  "category": "restore",
+  "args": {
+   "name": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "snapshot_list": {
+  "category": "restore",
+  "args": {
+   "filter": {
+    "type": "string",
+    "default": ""
+   },
+   "quiet": {
+    "type": "boolean",
+    "default": "false"
+   }
+  }
+ },
+ "snapshot_restore": {
+  "category": "restore",
+  "args": {
+   "after": {
+    "type": "flag"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "before": {
+    "type": "flag"
+   },
+   "biomes": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "chunks": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "name": {
+    "type": "flag"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "snapshot_use": {
+  "category": "restore",
+  "args": {}
+ },
+ "snow": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "snow_smooth": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "passes": {
+    "type": "integer",
+    "default": "1"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "stack": {
+  "category": "clipboard",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "count": {
+    "type": "integer",
+    "default": "1"
+   },
+   "dir": {
+    "type": "string"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "gap": {
+    "type": "integer",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   }
+  }
+ },
+ "stamp_add": {
+  "category": "clipboard",
+  "args": {
+   "names": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "stamp_place": {
+  "category": "clipboard",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "entities": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "foundation": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "gravity": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "items": {
+    "type": "string",
+    "required": true
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "names": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "structure_place": {
+  "category": "generator",
+  "args": {
+   "bx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "id": {
+    "type": "string",
+    "required": true
+   },
+   "on": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "seed": {
+    "type": "integer",
+    "default": "0"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "target_info": {
+  "category": "utility",
+  "args": {
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "teleport": {
+  "category": "camera",
+  "args": {
+   "pitch": {
+    "type": "number",
+    "default": "current"
+   },
+   "world": {
+    "type": "string"
+   },
+   "x": {
+    "type": "number",
+    "default": "current"
+   },
+   "y": {
+    "type": "number",
+    "default": "current"
+   },
+   "yaw": {
+    "type": "number",
+    "default": "current"
+   },
+   "z": {
+    "type": "number",
+    "default": "current"
+   }
+  }
+ },
+ "terrain_caves": {
+  "category": "terrain",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "cover": {
+    "type": "integer",
+    "default": "6"
+   },
+   "density": {
+    "type": "number",
+    "default": "0.4"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "seed": {
+    "type": "integer",
+    "default": "1"
+   },
+   "size": {
+    "type": "number",
+    "default": "24"
+   }
+  }
+ },
+ "terrain_erode": {
+  "category": "terrain",
+  "args": {
+   "amount": {
+    "type": "number",
+    "default": "0.5"
+   },
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "passes": {
+    "type": "integer",
+    "default": "3"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "type": {
+    "type": "string",
+    "default": "hydraulic"
+   }
+  }
+ },
+ "terrain_generate": {
+  "category": "terrain",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "beach": {
+    "type": "string",
+    "default": "minecraft:sand"
+   },
+   "beach_to": {
+    "type": "integer",
+    "default": ""
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "depth": {
+    "type": "integer",
+    "default": "3"
+   },
+   "edits": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "blend"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "rock": {
+    "type": "string",
+    "default": "minecraft:stone"
+   },
+   "slope": {
+    "type": "number",
+    "default": "50"
+   },
+   "snow": {
+    "type": "string",
+    "default": "minecraft:snow_block"
+   },
+   "snow_from": {
+    "type": "integer",
+    "default": ""
+   },
+   "surface": {
+    "type": "string",
+    "default": "minecraft:grass_block"
+   },
+   "under": {
+    "type": "string",
+    "default": "minecraft:dirt"
+   },
+   "water": {
+    "type": "integer",
+    "default": "0"
+   }
+  }
+ },
+ "terrain_layers": {
+  "category": "terrain",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "beach": {
+    "type": "string",
+    "default": "minecraft:sand"
+   },
+   "beach_to": {
+    "type": "integer",
+    "default": ""
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "depth": {
+    "type": "integer",
+    "default": "3"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "rock": {
+    "type": "string",
+    "default": "minecraft:stone"
+   },
+   "slope": {
+    "type": "number",
+    "default": "50"
+   },
+   "snow": {
+    "type": "string",
+    "default": "minecraft:snow_block"
+   },
+   "snow_from": {
+    "type": "integer",
+    "default": ""
+   },
+   "surface": {
+    "type": "string",
+    "default": "minecraft:grass_block"
+   },
+   "under": {
+    "type": "string",
+    "default": "minecraft:dirt"
+   }
+  }
+ },
+ "terrain_river": {
+  "category": "terrain",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "bank": {
+    "type": "number",
+    "default": "8"
+   },
+   "bed": {
+    "type": "string",
+    "default": "minecraft:gravel"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "depth": {
+    "type": "number",
+    "default": "4"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "points": {
+    "type": "points \"x,y,z;x,y,z;…\""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "type": {
+    "type": "string",
+    "default": "catmull_rom"
+   },
+   "water": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "width": {
+    "type": "number",
+    "default": "6"
+   }
+  }
+ },
+ "terrain_road": {
+  "category": "terrain",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "bank": {
+    "type": "number",
+    "default": "8"
+   },
+   "bed": {
+    "type": "string",
+    "default": "minecraft:gravel"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "depth": {
+    "type": "number",
+    "default": "4"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "points": {
+    "type": "points \"x,y,z;x,y,z;…\""
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "type": {
+    "type": "string",
+    "default": "catmull_rom"
+   },
+   "water": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "width": {
+    "type": "number",
+    "default": "6"
+   }
+  }
+ },
+ "terrain_terrace": {
+  "category": "terrain",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "soft": {
+    "type": "number",
+    "default": "0.3"
+   },
+   "step": {
+    "type": "number",
+    "default": "5"
+   }
+  }
+ },
+ "text": {
+  "category": "generate",
+  "args": {
+   "depth": {
+    "type": "integer",
+    "default": "1"
+   },
+   "facing": {
+    "type": "string",
+    "default": "south"
+   },
+   "full_blocks": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "keep": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "add"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "picture": {
+    "type": "flag"
+   },
+   "size": {
+    "type": "integer",
+    "default": "12"
+   },
+   "text": {
+    "type": "string",
+    "required": true
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "thaw": {
+  "category": "worldedit",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "tinker": {
+  "category": "operations",
+  "args": {
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "tool": {
+  "category": "tool",
+  "args": {
+   "floating": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "kind": {
+    "type": "string",
+    "required": true
+   },
+   "left": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "single"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "range": {
+    "type": "integer",
+    "default": "5"
+   },
+   "secondary": {
+    "type": "string",
+    "default": "minecraft:air"
+   },
+   "type": {
+    "type": "string",
+    "default": "tree"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "trigger_updates": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "trigger_updates_tick": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "type_replace": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "from": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "to": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "undo": {
+  "category": "history",
+  "args": {
+   "count": {
+    "type": "integer",
+    "default": "1"
+   }
+  }
+ },
+ "use_block": {
+  "category": "builder",
+  "args": {
+   "angel": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "copies": {
+    "type": "string",
+    "default": ""
+   },
+   "face": {
+    "type": "string",
+    "required": true
+   },
+   "force": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "hx": {
+    "type": "number",
+    "default": "0.5"
+   },
+   "hy": {
+    "type": "number",
+    "default": "0.5"
+   },
+   "hz": {
+    "type": "number",
+    "default": "0.5"
+   },
+   "offhand": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "replace": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "type": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "updates": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "use_break": {
+  "category": "builder",
+  "args": {
+   "copies": {
+    "type": "string",
+    "default": ""
+   },
+   "updates": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "use_tinker": {
+  "category": "builder",
+  "args": {
+   "face": {
+    "type": "string",
+    "default": "up"
+   },
+   "hx": {
+    "type": "number",
+    "default": "0.5"
+   },
+   "hy": {
+    "type": "number",
+    "default": "0.5"
+   },
+   "hz": {
+    "type": "number",
+    "default": "0.5"
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
+ "walls": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "pattern": {
+    "type": "string",
+    "required": true
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   }
+  }
+ },
+ "waterlog": {
+  "category": "operations",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "value": {
+    "type": "boolean",
+    "default": "true"
+   }
+  }
+ },
+ "weld": {
+  "category": "sculpt",
+  "args": {
+   "area": {
+    "type": "string",
+    "default": "the selection",
+    "about": "x1,y1,z1,x2,y2,z2"
+   },
+   "brush_height": {
+    "type": "number",
+    "default": "r"
+   },
+   "brush_shape": {
+    "type": "string",
+    "default": "sphere",
+    "about": "brush shape (with bx,by,bz)"
+   },
+   "bx": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "by": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "bz": {
+    "type": "integer",
+    "about": "instead of area: one brush stroke centred here",
+    "default": "0"
+   },
+   "deviation": {
+    "type": "number",
+    "default": "2"
+   },
+   "existing": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "falloff": {
+    "type": "number",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "pattern": {
+    "type": "string"
+   },
+   "radius": {
+    "type": "number",
+    "default": "3",
+    "about": "brush radius (with bx,by,bz)"
+   },
+   "replace_solid": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "strength": {
+    "type": "number",
+    "default": "1"
+   },
+   "threshold": {
+    "type": "number",
+    "default": "0.5"
+   }
+  }
+ },
+ "world_rule": {
+  "category": "world",
+  "args": {
+   "rule": {
+    "type": "string",
+    "required": true
+   },
+   "value": {
+    "type": "string",
+    "required": true
+   }
+  }
+ },
+ "world_state": {
+  "category": "world",
+  "args": {}
+ },
+ "world_time": {
+  "category": "world",
+  "args": {
+   "freeze": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "time": {
+    "type": "string"
+   }
+  }
+ },
+ "world_weather": {
+  "category": "world",
+  "args": {
+   "freeze": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "weather": {
+    "type": "string",
+    "default": ""
+   }
+  }
+ }
+}

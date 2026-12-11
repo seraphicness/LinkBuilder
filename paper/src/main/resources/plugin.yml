@@ -1,0 +1,36 @@
+name: LinkBuilder
+version: '${version}'
+main: dev.seraphicness.linkbuilder.paper.LinkBuilderPlugin
+api-version: '26.3'
+authors: [ seraphicness ]
+description: Axiom-style world editor (server side) with full CraftEngine block & furniture support.
+softdepend: [ CraftEngine, WorldEdit, FastAsyncWorldEdit ]
+
+commands:
+  linkbuilder:
+    description: LinkBuilder world editing
+    usage: /lb <pos1|pos2|desel|action> ...
+    aliases: [ lb ]
+    permission: linkbuilder.use
+
+permissions:
+  linkbuilder.use:
+    description: Use LinkBuilder (mod handshake and /lb).
+    default: op
+  linkbuilder.view-distance:
+    description: Choose one's own render distance with the mod (up to view-distance.max).
+    default: true
+  linkbuilder.unlimited:
+    description: Ignore limits.max-volume.
+    default: op
+  linkbuilder.admin:
+    description: /lb reload.
+    default: op
+  linkbuilder.blueprint.admin:
+    description: Delete other builders' blueprints.
+    default: op
+  linkbuilder.action.*:
+    description: >-
+      Every editing action. Single actions can be granted as linkbuilder.action.<name>
+      (see /lb actions for the list), or denied by setting that node to false.
+    default: op

@@ -1,0 +1,14 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "linkbuilder:material_icons.ttf",
+      "size": 96.0,
+      "oversample": 1.0,
+      "shift": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

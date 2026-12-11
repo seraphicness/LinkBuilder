@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.seraphicness.linkbuilder.mod.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [],
+  "client": [
+    "MinecraftInputMixin",
+    "CameraMixin",
+    "MouseScrollMixin",
+    "RenderDistanceMixin",
+    "SpriteContentsAccessor",
+    "MinecraftAccessor",
+    "KeyboardMixin",
+    "FlightMixin",
+    "CreativeSearchMixin",
+    "BrightnessMixin",
+    "ItemAtlasScaleMixin",
+    "LiquidMixin",
+    "GhostRegionMixin",
+    "GhostEntityMixin",
+    "GhostSodiumSliceMixin",
+    "GhostSodiumSectionsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

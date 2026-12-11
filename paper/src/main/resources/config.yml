@@ -1,0 +1,65 @@
+# LinkBuilder 서버 설정 (/lb reload 로 다시 불러오기)
+
+language:
+  # 메시지는 각 플레이어의 게임 언어로 표시됩니다 (ko_kr, en_us 내장).
+  # 문구 수정·언어 추가: lang/default 의 파일을 참고해 lang/<언어>.json 에 바꿀 키만 적으세요.
+  # 지원하지 않는 언어의 플레이어에게 보여 줄 언어
+  default: en_us
+  # 콘솔 언어
+  console: ko_kr
+
+limits:
+  # 한 번의 작업이 건드릴 수 있는 최대 블록 수 (linkbuilder.unlimited 권한은 무시)
+  max-volume: 1000000
+  # 도형 도구의 최대 반지름
+  max-shape-radius: 128
+  # 브러시의 최대 반지름
+  max-brush-radius: 32
+
+view-distance:
+  # 모드 사용자가 스스로 정할 수 있는 최대 렌더 거리(청크, 0~127). 0 이면 이 기능을 끕니다.
+  # 모드가 없는 플레이어와 시뮬레이션 거리에는 영향이 없습니다. 권한: linkbuilder.view-distance (기본: 모두)
+  # 거리의 제곱으로 서버 메모리를 씁니다: 32 = 약 4천 청크, 64 = 약 1만 7천, 127 = 약 6만 5천 (플레이어 한 명당)
+  # 청크가 채워지는 속도는 config/paper-global.yml 의 chunk-loading-basic 을 따릅니다.
+  max: 127
+
+performance:
+  # 틱당 최대 처리 블록 수 (모든 플레이어 합계)
+  blocks-per-tick: 100000
+  # 틱당 편집에 쓸 최대 시간(ms). 50ms 가 1틱 전체이므로 25 이하 권장
+  millis-per-tick: 25
+  # 애니메이션 재구축 기본 속도 (틱당 블록)
+  animated-rebuild-blocks-per-tick: 40
+
+  # 계산·읽기·파일 작업에 쓸 스레드 수 (0 = CPU 코어 수 - 1). 바꾼 뒤에는 서버 재시작 필요
+  threads: 0
+
+worldedit:
+  # //set, //copy, //schem, /brush 같은 WorldEdit 명령: auto(WorldEdit/FAWE 가 없을 때만) | true | false
+  commands: auto
+  # 선택 도끼와 이동 나침반 (none = 사용 안 함)
+  wand: wooden_axe
+  navigation-wand: compass
+
+history:
+  # 플레이어별 되돌리기 단계 수
+  limit: 50
+
+blueprints:
+  # 블루프린트(.lbp)·스키메틱(.schem/.nbt) 폴더. 상대 경로는 plugins/LinkBuilder 기준
+  directory: blueprints
+
+snapshots:
+  # 스냅샷(월드 백업) 폴더. 상대 경로는 plugins/LinkBuilder 기준.
+  # 편집기나 //snapshot create 로 만들 수 있고, 다른 백업 프로그램이 만든 월드 폴더나 .zip 도 넣을 수 있습니다.
+  directory: snapshots
+
+scripts:
+  # 모드에서 Lua 스크립트 업로드 허용 (linkbuilder.action.script_upload 권한도 필요)
+  allow-upload: true
+
+security:
+  # 비우면 모든 월드에서 편집 가능. 이름을 적으면 그 월드에서만 허용
+  allowed-worlds: []
+  # true 면 /lb 명령도 모드 사용자만 허용 (예약)
+  require-mod: false

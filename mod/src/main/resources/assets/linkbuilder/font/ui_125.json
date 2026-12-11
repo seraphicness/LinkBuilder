@@ -1,0 +1,14 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "linkbuilder:pretendard.ttf",
+      "size": 17.5,
+      "oversample": 1.0,
+      "shift": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}
