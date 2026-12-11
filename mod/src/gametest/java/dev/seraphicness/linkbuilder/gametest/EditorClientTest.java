@@ -399,6 +399,70 @@ public final class EditorClientTest implements FabricClientGameTest {
         });
     }
 
+    /** Clipboard history, a folder of this computer in the library, and a file dropped on the window. */
+    private void files(ClientState s, int ground) {
+        int y = ground + 30;
+        act("select_box", ActionArgs.create().put("x1", 420).put("y1", y).put("z1", 420).put("x2", 421).put("y2", y).put("z2", 420));
+        act("set", ActionArgs.create().put("pattern", "minecraft:gold_block"));
+        act("copy", ActionArgs.create());
+        act("select_box", ActionArgs.create().put("x1", 420).put("y1", y).put("z1", 420).put("x2", 422).put("y2", y).put("z2", 420));
+        act("copy", ActionArgs.create());
+        act("clipboard_history", ActionArgs.create());
+        check("the clipboard history keeps both copies: " + s.listing("clip_history").size(), s.listing("clip_history").size() >= 2);
+        act("clipboard_restore", ActionArgs.create().put("index", 1));
+        context.waitTicks(10);
+        check("an earlier clipboard comes back: " + (s.clipboard == null ? "none" : s.clipboard.size()), s.clipboard != null && s.clipboard.size().x() == 2);
+        mode("LIBRARY");
+        context.waitTicks(10);
+        shot("fi_1_library");
+
+        // a folder of this computer with a schematic in it
+        java.nio.file.Path dir = context.computeOnClient(mc -> mc.gameDirectory.toPath().resolve("lbtest_folder"));
+        java.nio.file.Path file = dir.resolve("gold.schem");
+        context.runOnClient(mc -> {
+            try {
+                java.nio.file.Files.createDirectories(dir);
+                java.nio.file.Files.deleteIfExists(file);
+            } catch (java.io.IOException e) {
+                throw new java.io.UncheckedIOException(e);
+            }
+            dev.seraphicness.linkbuilder.mod.net.LocalFiles.download(file, "schem", false, null);
+        });
+        context.waitTicks(40);
+        check("the clipboard was saved to the folder", java.nio.file.Files.exists(file));
+        context.runOnClient(mc -> dev.seraphicness.linkbuilder.mod.asset.AssetLibrary.addFolder(dir));
+        context.waitTicks(5);
+        check("the added folder shows its file in the library", context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.asset.AssetLibrary.all().stream()
+                .anyMatch(a -> a.external() && a.file().equals(file))));
+        // a picture is drawn once something asks for it, as the grid does
+        for (int i = 0; i < 20; i++) {
+            context.runOnClient(mc -> dev.seraphicness.linkbuilder.mod.asset.AssetLibrary.all().stream().filter(a -> a.file().equals(file)).findFirst()
+                    .ifPresent(a -> dev.seraphicness.linkbuilder.mod.asset.AssetPreview.picture(a, 0)));
+            context.waitTicks(5);
+        }
+        check("and draws its picture", context.computeOnClient(mc -> dev.seraphicness.linkbuilder.mod.asset.AssetLibrary.all().stream()
+                .filter(a -> a.file().equals(file)).findFirst().map(a -> dev.seraphicness.linkbuilder.mod.asset.AssetPreview.info(a) != null).orElse(false)));
+        shot("fi_2_folder");
+
+        // dropped on the window: it floats to be placed
+        act("clipboard_clear", ActionArgs.create());
+        input.setCursorPos(800, 450);
+        context.waitTicks(3);
+        context.runOnClient(mc -> mc.gui.screen().onFilesDrop(List.of(file)));
+        context.waitTicks(40);
+        check("a dropped schematic floats to be placed", context.computeOnClient(mc -> Placement.get() != null));
+        shot("fi_3_dropped");
+        context.runOnClient(mc -> {
+            if (Placement.get() != null) {
+                Placement.get().cancel(s);
+            }
+            dev.seraphicness.linkbuilder.mod.asset.AssetLibrary.folders().stream().filter(f -> f.path().equals(dir)).findFirst()
+                    .ifPresent(dev.seraphicness.linkbuilder.mod.asset.AssetLibrary::removeFolder);
+        });
+        act("select_box", ActionArgs.create().put("x1", 420).put("y1", y).put("z1", 420).put("x2", 422).put("y2", y).put("z2", 420));
+        act("set", ActionArgs.create().put("pattern", "minecraft:air"));
+    }
+
     /** The server's modelling actions on a small test piece. */
     private void modelling(ClientState s, int y) {
         // the andesite cube 403..405 is selected
@@ -925,7 +989,7 @@ public final class EditorClientTest implements FabricClientGameTest {
         // pasting: the blocks float where asked, Enter puts them down
         int undo = s.undoCount;
         context.runOnClient(mc -> dev.seraphicness.linkbuilder.mod.asset.AssetLibrary.paste(a, new BlockPos(350, y, 400)));
-        for (int i = 0; i < 200 && context.computeOnClient(mc -> Placement.get() == null); i++) {
+        for (int i = 0; i < 200 && context.computeOnClient(mc -> Placement.get() == null || !Placement.get().ready()); i++) {
             context.waitTick();
         }
         var box = context.computeOnClient(mc -> Placement.get() == null ? null : Placement.get().box());
@@ -1410,6 +1474,7 @@ public final class EditorClientTest implements FabricClientGameTest {
         mcp(s, ground);
         assets(s, ground);
         studio(s, ground);
+        files(s, ground);
         mode("LIBRARY");
         context.waitTicks(40);
         shot("srv_10_library");

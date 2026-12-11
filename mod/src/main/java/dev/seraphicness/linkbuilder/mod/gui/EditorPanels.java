@@ -1324,6 +1324,8 @@ final class EditorPanels {
                 new Check(Lang.t("ui.leave_pattern"), s.leavePattern, v -> s.leavePattern = v),
                 new Check(Lang.t("place.cut_copies"), s.cutCopies, v -> s.cutCopies = v),
                 new Check(Lang.t("editor.random_stamp_rotation"), s.stampRandomRotation, v -> s.stampRandomRotation = v));
+        ui.note(Lang.t("cliphist.title"));
+        clipHistory();
     }
 
     private Button turn(String axis, String arg, int degrees) {

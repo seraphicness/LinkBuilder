@@ -188,10 +188,18 @@ public final class AssetPreview {
 
     // ---------------------------------------------------------------- reading
 
-    /** Sponge schematics, versions 1 to 3. */
+    /** Sponge schematics (versions 1 to 3), vanilla structures, and Litematica and Axiom files turned into Sponge ones. */
     static Schem read(Path file) {
         try {
-            CompoundTag root = NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap());
+            byte[] bytes = java.nio.file.Files.readAllBytes(file);
+            var foreign = dev.seraphicness.linkbuilder.common.nbt.ForeignSchematics.convert(bytes, 0);
+            if (foreign != null) {
+                bytes = dev.seraphicness.linkbuilder.common.nbt.Nbt.writeGzip("", foreign);
+            }
+            CompoundTag root = NbtIo.readCompressed(new java.io.ByteArrayInputStream(bytes), NbtAccounter.unlimitedHeap());
+            if (root.contains("blocks") && root.contains("palette") && root.contains("size")) {
+                return structure(root);
+            }
             CompoundTag s = root.getCompound("Schematic").orElse(root);
             int w = s.getShortOr("Width", (short) 0) & 0xFFFF, h = s.getShortOr("Height", (short) 0) & 0xFFFF, l = s.getShortOr("Length", (short) 0) & 0xFFFF;
             if ((long) w * h * l > MAX_VOLUME || w * h * l == 0) {
@@ -230,6 +238,44 @@ public final class AssetPreview {
         } catch (java.io.IOException e) {
             throw new java.io.UncheckedIOException(e);
         }
+    }
+
+    /** A vanilla structure file: {@code size}, {@code palette} of states and {@code blocks} with {@code pos} and {@code state}. */
+    private static Schem structure(CompoundTag root) {
+        var size = root.getListOrEmpty("size");
+        int w = size.getIntOr(0, 0), h = size.getIntOr(1, 0), l = size.getIntOr(2, 0);
+        if ((long) w * h * l > MAX_VOLUME || w * h * l == 0) {
+            throw new IllegalArgumentException("size " + w + "x" + h + "x" + l);
+        }
+        var palette = root.getListOrEmpty("palette");
+        // index 0 is air, the palette follows
+        String[] names = new String[palette.size() + 1];
+        names[0] = "minecraft:air";
+        for (int i = 0; i < palette.size(); i++) {
+            CompoundTag st = palette.getCompoundOrEmpty(i);
+            StringBuilder n = new StringBuilder(st.getStringOr("Name", "minecraft:air"));
+            CompoundTag props = st.getCompoundOrEmpty("Properties");
+            if (!props.isEmpty()) {
+                n.append('[').append(String.join(",", props.keySet().stream().sorted().map(k -> k + "=" + props.getStringOr(k, "")).toList())).append(']');
+            }
+            names[i + 1] = n.toString();
+        }
+        int[] cells = new int[w * h * l];
+        int solid = 0;
+        for (var t : root.getListOrEmpty("blocks")) {
+            if (!(t instanceof CompoundTag b)) {
+                continue;
+            }
+            var pos = b.getListOrEmpty("pos");
+            int x = pos.getIntOr(0, -1), y = pos.getIntOr(1, -1), z = pos.getIntOr(2, -1), st = b.getIntOr("state", -1);
+            if (x < 0 || y < 0 || z < 0 || x >= w || y >= h || z >= l || st < 0 || st + 1 >= names.length) {
+                continue;
+            }
+            cells[(y * l + z) * w + x] = st + 1;
+            String n = names[st + 1];
+            solid += n.endsWith(":air") || n.endsWith(":structure_void") ? 0 : 1;
+        }
+        return new Schem(w, h, l, names, cells, root.getListOrEmpty("entities").size(), solid);
     }
 
     // ----------------------------------------------------------------- colours
