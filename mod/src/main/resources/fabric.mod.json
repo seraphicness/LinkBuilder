@@ -5,7 +5,7 @@
   "version": "${version}",
   "description": "In-game world editor (Axiom-style) with full CraftEngine block & furniture support. Requires the LinkBuilder Paper plugin on the server.",
   "authors": [ "seraphicness" ],
-  "license": "All rights reserved",
+  "license": "CC-BY-NC-ND-4.0",
   "environment": "client",
   "entrypoints": {
     "client": [ "dev.seraphicness.linkbuilder.mod.LinkBuilderClient" ]

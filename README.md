@@ -233,7 +233,14 @@ LB_SERVER=127.0.0.1:25565 ./gradlew :mod:runClientGameTest   # 평지 서버에 
 ```
 `LB_PACK=<zip>` 은 CraftEngine 이 만든 리소스팩을 적용한다. 스크린샷: `mod/build/run/clientGameTest/screenshots/`.
 
-## 글꼴
-Pretendard (SIL OFL 1.1), Material Icons (Apache 2.0). 라이선스 전문은 `assets/linkbuilder/font/`.
+## 라이선스
+[CC BY-NC-ND 4.0](LICENSE) (저작자 표시-비영리-변경 금지) © seraphicness
+
+- ✅ 비영리 목적으로 서버·게임에서 사용
+- ✅ **원본 그대로** 재배포 (출처 표시, 비영리)
+- ❌ 수정·개작한 버전의 배포
+- ❌ 상업적 이용 (판매, 유료 배포 등)
+
+글꼴은 각자의 라이선스를 따릅니다: Pretendard (SIL OFL 1.1), Material Icons (Apache 2.0). 전문은 `assets/linkbuilder/font/`.
 
 기능별 상태는 [docs/ROADMAP.md](docs/ROADMAP.md).
