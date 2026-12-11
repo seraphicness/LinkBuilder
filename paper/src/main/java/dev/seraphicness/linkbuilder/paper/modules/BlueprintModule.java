@@ -4,6 +4,7 @@ import dev.seraphicness.linkbuilder.common.i18n.Tr;
 import dev.seraphicness.linkbuilder.common.action.ActionArgs;
 import dev.seraphicness.linkbuilder.common.math.BlockPos;
 import dev.seraphicness.linkbuilder.common.math.Box;
+import dev.seraphicness.linkbuilder.common.nbt.ForeignSchematics;
 import dev.seraphicness.linkbuilder.common.nbt.Nbt;
 import dev.seraphicness.linkbuilder.common.voxel.ThumbLayout;
 import dev.seraphicness.linkbuilder.common.nbt.NbtList;
@@ -14,6 +15,7 @@ import dev.seraphicness.linkbuilder.paper.ops.ActionRegistry;
 import dev.seraphicness.linkbuilder.paper.ops.Ctx;
 import dev.seraphicness.linkbuilder.paper.ops.Editor;
 import dev.seraphicness.linkbuilder.paper.world.BlockCodec;
+import dev.seraphicness.linkbuilder.paper.world.DataFix;
 import dev.seraphicness.linkbuilder.paper.world.TileNbt;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.data.BlockData;
@@ -33,7 +35,8 @@ import java.util.Set;
 /**
  * Blueprints ({@code .lbp}: gzipped NBT with CraftEngine-aware palette, block entities,
  * furniture, entities and metadata), Sponge schematic ({@code .schem} v2/v3) import/export and
- * vanilla structure ({@code .nbt}) import/export.
+ * vanilla structure ({@code .nbt}) import/export, and import of Litematica ({@code .litematic}) and
+ * Axiom ({@code .bp}) schematics.
  */
 public final class BlueprintModule {
 
@@ -431,7 +434,7 @@ public final class BlueprintModule {
 
     private static boolean isSchematic(String name) {
         String n = name.toLowerCase(Locale.ROOT);
-        return n.endsWith(".schem") || n.endsWith(".nbt") || n.endsWith(".schematic");
+        return n.endsWith(".schem") || n.endsWith(".nbt") || n.endsWith(".schematic") || n.endsWith(".litematic") || n.endsWith(".bp");
     }
 
     private static File findSchematic(List<File> dirs, String raw) {
@@ -440,7 +443,7 @@ public final class BlueprintModule {
             throw new IllegalArgumentException(Tr.t("blueprint.invalid_file_name"));
         }
         for (File d : dirs) {
-            for (String ext : List.of("", ".schem", ".nbt", ".schematic")) {
+            for (String ext : List.of("", ".schem", ".nbt", ".schematic", ".litematic", ".bp")) {
                 File f = new File(d, name + ext);
                 if (f.isFile() && isSchematic(f.getName())) {
                     return f;
@@ -469,12 +472,17 @@ public final class BlueprintModule {
 
     private static void importSchematic(Ctx c, Editor ed) {
         File file = findSchematic(schematicDirs(ed), c.args().require("name"));
-        readAsync(c, ed, file, root -> new SchematicIO(ed.codec()).read(root), r -> {
+        ed.async(c, () -> new SchematicIO(ed.codec()).read(readSchematic(file)), r -> {
             Clipboard clip = r.clip();
             c.session().setClipboard(clip);
             ed.sync().clipboard(c.player(), c.session());
             c.reply().ok(Tr.t("blueprint.schematic_loaded_blocks_furniture_entities", file.getName(), clip.nonAirCount(), clip.furniture().size(), clip.entities().size()) + missing(r.missing()), clip.volume());
         });
+    }
+
+    /** Litematica ({@code .litematic}) and Axiom ({@code .bp}) files come back as a Sponge schematic. */
+    private static Map<String, Object> readSchematic(File f) throws IOException {
+        return ForeignSchematics.read(Files.readAllBytes(f.toPath()), DataFix.current());
     }
 
     static String missing(java.util.Collection<String> missing) {
@@ -487,7 +495,7 @@ public final class BlueprintModule {
         String player = c.player().getName();
         ed.async(c, () -> {
             if (!admin) {
-                Map<String, Object> root = Nbt.read(Files.readAllBytes(f.toPath()));
+                Map<String, Object> root = readSchematic(f);
                 Object meta = root.get("Schematic") instanceof Map<?, ?> s ? s.get("Metadata") : null;
                 Object author = meta instanceof Map<?, ?> m ? m.get("Author") : root.get("author");
                 if (!player.equals(author)) {
