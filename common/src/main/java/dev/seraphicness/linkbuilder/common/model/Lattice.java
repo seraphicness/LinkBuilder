@@ -4,8 +4,8 @@ import dev.seraphicness.linkbuilder.common.i18n.Tr;
 import dev.seraphicness.linkbuilder.common.math.Box;
 
 /**
- * Free-form deformation: a box with {@code res} (2 or 3) control points per axis, the corner ones on the box's outer faces, each moved by an
- * offset. Trilinear for 2, triquadratic (Bernstein) for 3. Every cell is mapped forward in several samples so stretched parts keep no holes.
+ * Free-form deformation: a box with {@code res} (2 to 4) control points per axis, the corner ones on the box's outer faces, each moved by an
+ * offset. Bernstein weights: trilinear for 2, triquadratic for 3, tricubic for 4. Every cell is mapped forward in several samples so stretched parts keep no holes.
  */
 public final class Lattice {
 
@@ -39,21 +39,22 @@ public final class Lattice {
         return out;
     }
 
+    /** Bernstein polynomials of degree {@code res - 1}. */
     private static void basis(int res, double u, double[] out) {
-        if (res == 2) {
-            out[0] = 1 - u;
-            out[1] = u;
-        } else {
-            out[0] = (1 - u) * (1 - u);
-            out[1] = 2 * u * (1 - u);
-            out[2] = u * u;
+        int n = res - 1;
+        for (int i = 0; i <= n; i++) {
+            double binom = 1;
+            for (int k = 1; k <= i; k++) {
+                binom = binom * (n - i + k) / k;
+            }
+            out[i] = binom * Math.pow(u, i) * Math.pow(1 - u, n - i);
         }
     }
 
     /** Where a point of the box goes. */
     public static double[] map(Box box, int res, double[][] off, double x, double y, double z) {
         double u = (x - box.min().x()) / box.sizeX(), v = (y - box.min().y()) / box.sizeY(), w = (z - box.min().z()) / box.sizeZ();
-        double[] bu = new double[3], bv = new double[3], bw = new double[3];
+        double[] bu = new double[res], bv = new double[res], bw = new double[res];
         basis(res, u, bu);
         basis(res, v, bv);
         basis(res, w, bw);
@@ -73,7 +74,7 @@ public final class Lattice {
     }
 
     public static VoxelGrid apply(VoxelGrid g, Box box, int res, double[][] off) {
-        if (res != 2 && res != 3) {
+        if (res < 2 || res > 4) {
             throw new IllegalArgumentException(Tr.t("model.lattice_res"));
         }
         // How far neighbouring control points pull apart, in cells: that many samples per cell and axis close the gaps.

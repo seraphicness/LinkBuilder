@@ -131,6 +131,7 @@ public final class LinkBuilderPlugin extends JavaPlugin implements Listener {
         WorldEditModule.register(registry, editor);
         ToolModule.register(registry, editor);
         FeatureModule.register(registry, editor);
+        dev.seraphicness.linkbuilder.paper.modules.ModelModule.register(registry, editor);
         sideWorlds = new SideWorlds(this);
         RestoreModule.register(registry, editor, sideWorlds);
         getLogger().info(Lang.console(Tr.t("server.actions_registered", registry.names().size())));
@@ -207,6 +208,7 @@ public final class LinkBuilderPlugin extends JavaPlugin implements Listener {
         dev.seraphicness.linkbuilder.paper.modules.TransferModule.forget(e.getPlayer().getUniqueId());
         dev.seraphicness.linkbuilder.paper.modules.StampModule.forget(e.getPlayer().getUniqueId());
         dev.seraphicness.linkbuilder.paper.world.BlockColors.forget(e.getPlayer().getUniqueId());
+        dev.seraphicness.linkbuilder.paper.modules.ModelModule.forget(e.getPlayer().getUniqueId());
         PlayerSession s = sessions.getIfPresent(e.getPlayer().getUniqueId());
         if (s != null && s.noclip() && s.noclipReturn() != null) {
             e.getPlayer().setGameMode(s.noclipReturn());

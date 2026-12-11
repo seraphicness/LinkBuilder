@@ -258,7 +258,8 @@ class ModelTest {
         assertEquals(128, tall.size());
         assertEquals(8, tall.bounds().sizeY());
         assertThrows(IllegalArgumentException.class, () -> Lattice.parse("0,0,0", 2));
-        assertThrows(IllegalArgumentException.class, () -> Lattice.apply(cube, b, 4, new double[64][3]));
+        assertEquals(cube, Lattice.apply(cube, b, 4, new double[64][3]));
+        assertThrows(IllegalArgumentException.class, () -> Lattice.apply(cube, b, 5, new double[125][3]));
     }
 
     @Test

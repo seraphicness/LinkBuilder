@@ -278,6 +278,27 @@
    }
   }
  },
+ "bevel": {
+  "category": "model",
+  "args": {
+   "edges": {
+    "type": "string",
+    "default": "all"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "cut"
+   },
+   "radius": {
+    "type": "integer",
+    "default": "1"
+   }
+  }
+ },
  "biome_info": {
   "category": "info",
   "args": {
@@ -339,6 +360,51 @@
    "quiet": {
     "type": "boolean",
     "default": "false"
+   }
+  }
+ },
+ "bisect": {
+  "category": "model",
+  "args": {
+   "fill": {
+    "type": "string",
+    "default": ""
+   },
+   "gap": {
+    "type": "number",
+    "default": "1"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "remove_front"
+   },
+   "nx": {
+    "type": "number",
+    "default": "0"
+   },
+   "ny": {
+    "type": "number",
+    "default": "1"
+   },
+   "nz": {
+    "type": "number",
+    "default": "0"
+   },
+   "px": {
+    "type": "number",
+    "default": "cx"
+   },
+   "py": {
+    "type": "number",
+    "default": "cy"
+   },
+   "pz": {
+    "type": "number",
+    "default": "cz"
    }
   }
  },
@@ -519,6 +585,63 @@
    "tags": {
     "type": "string",
     "default": ""
+   }
+  }
+ },
+ "boolean": {
+  "category": "model",
+  "args": {
+   "bx1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bx2": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "by2": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "bz2": {
+    "type": "integer",
+    "default": "0"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "op": {
+    "type": "string",
+    "default": "difference"
+   },
+   "pattern": {
+    "type": "string",
+    "default": ""
+   },
+   "with": {
+    "type": "string",
+    "default": "clipboard"
+   },
+   "x": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "y": {
+    "type": "integer",
+    "default": "player position"
+   },
+   "z": {
+    "type": "integer",
+    "default": "player position"
    }
   }
  },
@@ -910,6 +1033,51 @@
    },
    "yaw": {
     "type": "number",
+    "default": "0"
+   }
+  }
+ },
+ "clone": {
+  "category": "model",
+  "args": {
+   "air": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "furniture": {
+    "type": "boolean",
+    "default": "true"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "targets": {
+    "type": "string",
+    "required": true
+   },
+   "x1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "x2": {
+    "type": "integer",
+    "default": "0"
+   },
+   "y1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "y2": {
+    "type": "integer",
+    "default": "0"
+   },
+   "z1": {
+    "type": "integer",
+    "default": "0"
+   },
+   "z2": {
+    "type": "integer",
     "default": "0"
    }
   }
@@ -3205,6 +3373,80 @@
    }
   }
  },
+ "image_list": {
+  "category": "model",
+  "args": {}
+ },
+ "image_upload": {
+  "category": "model",
+  "args": {
+   "data": {
+    "type": "string",
+    "required": true
+   },
+   "folder": {
+    "type": "string",
+    "default": "images"
+   },
+   "name": {
+    "type": "string",
+    "required": true
+   },
+   "part": {
+    "type": "integer",
+    "default": "0"
+   },
+   "parts": {
+    "type": "integer",
+    "default": "1"
+   }
+  }
+ },
+ "inset": {
+  "category": "model",
+  "args": {
+   "depth": {
+    "type": "integer",
+    "default": "1"
+   },
+   "face": {
+    "type": "string",
+    "default": "up"
+   },
+   "frame": {
+    "type": "string",
+    "default": ""
+   },
+   "limit": {
+    "type": "integer",
+    "default": "4096"
+   },
+   "margin": {
+    "type": "integer",
+    "default": "1"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "pattern": {
+    "type": "string",
+    "default": ""
+   },
+   "x": {
+    "type": "integer",
+    "required": true
+   },
+   "y": {
+    "type": "integer",
+    "required": true
+   },
+   "z": {
+    "type": "integer",
+    "required": true
+   }
+  }
+ },
  "invulnerable": {
   "category": "world",
   "args": {}
@@ -3258,6 +3500,23 @@
    "selmode": {
     "type": "string",
     "default": "replace"
+   }
+  }
+ },
+ "lattice": {
+  "category": "model",
+  "args": {
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "points": {
+    "type": "string",
+    "default": ""
+   },
+   "res": {
+    "type": "integer",
+    "default": "2"
    }
   }
  },
@@ -3490,6 +3749,31 @@
    "threshold": {
     "type": "number",
     "default": "0.5"
+   }
+  }
+ },
+ "modifiers": {
+  "category": "model",
+  "args": {
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "px": {
+    "type": "number",
+    "default": "cx"
+   },
+   "py": {
+    "type": "number",
+    "default": "cy"
+   },
+   "pz": {
+    "type": "number",
+    "default": "cz"
+   },
+   "stack": {
+    "type": "string",
+    "required": true
    }
   }
  },
@@ -3859,6 +4143,35 @@
    "value": {
     "type": "boolean",
     "default": "!s.noclip()"
+   }
+  }
+ },
+ "nodes": {
+  "category": "model",
+  "args": {
+   "graph": {
+    "type": "string",
+    "required": true
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "px": {
+    "type": "number",
+    "default": "cx"
+   },
+   "py": {
+    "type": "number",
+    "default": "cy"
+   },
+   "pz": {
+    "type": "number",
+    "default": "cz"
+   },
+   "replace": {
+    "type": "boolean",
+    "default": "false"
    }
   }
  },
@@ -4575,6 +4888,39 @@
    }
   }
  },
+ "project_image": {
+  "category": "model",
+  "args": {
+   "depth": {
+    "type": "integer",
+    "default": "1"
+   },
+   "dir": {
+    "type": "string",
+    "default": "down"
+   },
+   "dither": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "file": {
+    "type": "string",
+    "required": true
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "mode": {
+    "type": "string",
+    "default": "surface"
+   },
+   "palette": {
+    "type": "string",
+    "default": "all"
+   }
+  }
+ },
  "pyramid": {
   "category": "worldedit",
   "args": {
@@ -5130,6 +5476,55 @@
    "type_replace": {
     "type": "boolean",
     "default": "false"
+   }
+  }
+ },
+ "sculpt_field": {
+  "category": "model",
+  "args": {
+   "dx": {
+    "type": "number",
+    "default": "0"
+   },
+   "dy": {
+    "type": "number",
+    "default": "0"
+   },
+   "dz": {
+    "type": "number",
+    "default": "0"
+   },
+   "falloff": {
+    "type": "string",
+    "default": ""
+   },
+   "kind": {
+    "type": "string",
+    "default": "inflate"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "4"
+   },
+   "strength": {
+    "type": "number",
+    "default": "0.5"
+   },
+   "x": {
+    "type": "number",
+    "default": "0"
+   },
+   "y": {
+    "type": "number",
+    "default": "0"
+   },
+   "z": {
+    "type": "number",
+    "default": "0"
    }
   }
  },
@@ -6159,6 +6554,35 @@
    }
   }
  },
+ "soft_move": {
+  "category": "model",
+  "args": {
+   "dx": {
+    "type": "integer",
+    "default": "0"
+   },
+   "dy": {
+    "type": "integer",
+    "default": "0"
+   },
+   "dz": {
+    "type": "integer",
+    "default": "0"
+   },
+   "falloff": {
+    "type": "string",
+    "default": ""
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "radius": {
+    "type": "number",
+    "default": "4"
+   }
+  }
+ },
  "stack": {
   "category": "clipboard",
   "args": {
@@ -6291,6 +6715,43 @@
    "z": {
     "type": "integer",
     "required": true
+   }
+  }
+ },
+ "sweep": {
+  "category": "model",
+  "args": {
+   "closed": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "hollow": {
+    "type": "boolean",
+    "default": "false"
+   },
+   "mask": {
+    "type": "string",
+    "default": ""
+   },
+   "pattern": {
+    "type": "string",
+    "default": "minecraft:stone"
+   },
+   "points": {
+    "type": "string",
+    "required": true
+   },
+   "profile": {
+    "type": "string",
+    "default": "circle"
+   },
+   "radius": {
+    "type": "number",
+    "default": "2"
+   },
+   "twist": {
+    "type": "number",
+    "default": "0"
    }
   }
  },
