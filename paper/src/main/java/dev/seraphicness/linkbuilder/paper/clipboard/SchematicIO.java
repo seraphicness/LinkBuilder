@@ -157,9 +157,12 @@ public final class SchematicIO {
             int id = ids.computeIfAbsent(d, k -> {
                 BlockStateString s = BlockStateString.parse(k.getAsString());
                 Map<String, Object> m = new LinkedHashMap<>();
+                // 26.3 reads id/properties; Name/Properties keep the file loading in older versions and tools.
                 m.put("Name", s.id());
+                m.put("id", s.id());
                 if (!s.properties().isEmpty()) {
                     m.put("Properties", new LinkedHashMap<String, Object>(s.properties()));
+                    m.put("properties", new LinkedHashMap<String, Object>(s.properties()));
                 }
                 palette.add(m);
                 if (codec.isCustom(k)) {
@@ -281,6 +284,39 @@ public final class SchematicIO {
 
     private static List<?> list(Object o) {
         return o instanceof List<?> l ? l : List.of();
+    }
+
+    /** Width, height and length of any schematic root this class or a blueprint reads, or null if it names none. */
+    public static int[] size(Map<String, Object> root) {
+        if (root.get("Size") instanceof int[] s && s.length == 3) {
+            return s.clone();
+        }
+        if (root.get("size") instanceof List<?> s && s.size() == 3) {
+            return new int[] { num(s.get(0), 0), num(s.get(1), 0), num(s.get(2), 0) };
+        }
+        Map<String, Object> s = root.get("Schematic") instanceof Map<?, ?> m ? cast(m) : root;
+        if (s.containsKey("Width") && s.containsKey("Height") && s.containsKey("Length")) {
+            return new int[] { num(s.get("Width"), 0) & 0xFFFF, num(s.get("Height"), 0) & 0xFFFF, num(s.get("Length"), 0) & 0xFFFF };
+        }
+        return null;
+    }
+
+    /**
+     * Refuses, before any of it is decoded, a schematic the server has no memory for (about 12 bytes a cell while it
+     * is read) or one past the 200M-cell cap. How many blocks a paste may place is still checked when pasting.
+     */
+    public static void checkSize(Map<String, Object> root) {
+        int[] s = size(root);
+        if (s == null) {
+            return;
+        }
+        long v = (long) s[0] * s[1] * s[2];
+        Runtime rt = Runtime.getRuntime();
+        long free = rt.maxMemory() - (rt.totalMemory() - rt.freeMemory());
+        long cap = Math.min(200_000_000L, Math.max(0, free / 12));
+        if (v > cap) {
+            throw new IllegalArgumentException(Tr.t("schematic.too_big", s[0], s[1], s[2], String.format("%,d", v), String.format("%,d", cap)));
+        }
     }
 
     private static int volume(int w, int h, int l) {

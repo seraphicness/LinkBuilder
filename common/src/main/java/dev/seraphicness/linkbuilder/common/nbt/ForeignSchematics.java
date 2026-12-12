@@ -53,7 +53,13 @@ public final class ForeignSchematics {
         if (isAxiom(bytes)) {
             return fromAxiom(bytes, dataVersion);
         }
-        Map<String, Object> root = Nbt.read(bytes);
+        Map<String, Object> root;
+        try {
+            root = Nbt.read(bytes);
+        } catch (IOException | RuntimeException notNbt) {
+            // e.g. SuperiorSkyblock's own .schematic layout, or a cut-off download
+            throw new IllegalArgumentException(Tr.t("schematic.unreadable", String.valueOf(notNbt.getMessage())));
+        }
         return isLitematic(root) ? fromLitematic(root, dataVersion) : root;
     }
 
@@ -412,17 +418,17 @@ public final class ForeignSchematics {
         return state == null || state.equals(AIR) || state.equals("air");
     }
 
-    /** {@code {Name, Properties: {k: v}}} → {@code name[k=v,...]}. */
+    /** {@code {Name, Properties: {k: v}}} (or 26.3's {@code id, properties}) → {@code name[k=v,...]}. */
     private static String stateText(Object entry) {
         Map<String, Object> m = compound(entry);
-        String name = str(m.get("Name"));
+        String name = str(m.containsKey("Name") ? m.get("Name") : m.get("id"));
         if (name.isEmpty()) {
             return AIR;
         }
         if (!name.contains(":")) {
             name = "minecraft:" + name;
         }
-        Map<String, Object> props = compound(m.get("Properties"));
+        Map<String, Object> props = compound(m.containsKey("Properties") ? m.get("Properties") : m.get("properties"));
         if (props.isEmpty()) {
             return name;
         }

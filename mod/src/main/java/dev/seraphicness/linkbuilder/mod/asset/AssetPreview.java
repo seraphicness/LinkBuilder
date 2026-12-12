@@ -253,8 +253,9 @@ public final class AssetPreview {
         names[0] = "minecraft:air";
         for (int i = 0; i < palette.size(); i++) {
             CompoundTag st = palette.getCompoundOrEmpty(i);
-            StringBuilder n = new StringBuilder(st.getStringOr("Name", "minecraft:air"));
-            CompoundTag props = st.getCompoundOrEmpty("Properties");
+            // 26.3 writes id/properties, older files Name/Properties
+            StringBuilder n = new StringBuilder(st.getStringOr("id", st.getStringOr("Name", "minecraft:air")));
+            CompoundTag props = st.contains("properties") ? st.getCompoundOrEmpty("properties") : st.getCompoundOrEmpty("Properties");
             if (!props.isEmpty()) {
                 n.append('[').append(String.join(",", props.keySet().stream().sorted().map(k -> k + "=" + props.getStringOr(k, "")).toList())).append(']');
             }

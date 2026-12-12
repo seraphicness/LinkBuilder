@@ -337,7 +337,10 @@ public final class BlueprintModule {
 
     private static void load(Ctx c, Editor ed) {
         String name = safeName(c.args().require("name"));
-        readAsync(c, ed, blueprint(ed, name), root -> decode(ed, root), r -> {
+        readAsync(c, ed, blueprint(ed, name), root -> {
+            SchematicIO.checkSize(root);
+            return decode(ed, root);
+        }, r -> {
             c.session().setClipboard(r.clip());
             ed.sync().clipboard(c.player(), c.session());
             c.reply().ok(Tr.t("blueprint.blueprint_loaded", name, Tr.t("command.blocks", r.clip().nonAirCount()), missing(r.missing())), r.clip().volume());
@@ -472,7 +475,11 @@ public final class BlueprintModule {
 
     private static void importSchematic(Ctx c, Editor ed) {
         File file = findSchematic(schematicDirs(ed), c.args().require("name"));
-        ed.async(c, () -> new SchematicIO(ed.codec()).read(readSchematic(file)), r -> {
+        ed.async(c, () -> {
+            Map<String, Object> root = readSchematic(file);
+            SchematicIO.checkSize(root);
+            return new SchematicIO(ed.codec()).read(root);
+        }, r -> {
             Clipboard clip = r.clip();
             c.session().setClipboard(clip);
             ed.sync().clipboard(c.player(), c.session());

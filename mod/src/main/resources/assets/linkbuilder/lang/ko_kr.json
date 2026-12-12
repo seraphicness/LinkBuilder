@@ -830,6 +830,8 @@
   "linkbuilder.place.merge": "블록 합치기",
   "linkbuilder.place.rotate_scale": "회전/크기 적용",
   "linkbuilder.place.title": "배치",
+  "linkbuilder.schematic.too_big": "스키메틱이 너무 큽니다: {0}x{1}x{2} = {3}칸 (지금 서버가 읽을 수 있는 최대 {4}칸). 서버 메모리를 늘리거나 작게 나눠 저장하세요.",
+  "linkbuilder.schematic.unreadable": "읽을 수 없는 스키메틱입니다. WorldEdit·Litematica·Axiom·구조물 형식이 아니거나 파일이 손상되었습니다 ({0}).",
   "linkbuilder.sculpt.distort": "왜곡",
   "linkbuilder.sculpt.smooth": "부드럽게",
   "linkbuilder.selection.brush_selection": "브러시 선택",

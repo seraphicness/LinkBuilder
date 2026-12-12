@@ -830,6 +830,8 @@
   "linkbuilder.place.merge": "Merge blocks",
   "linkbuilder.place.rotate_scale": "Rotate/Scale",
   "linkbuilder.place.title": "Placement",
+  "linkbuilder.schematic.too_big": "The schematic is too big: {0}x{1}x{2} = {3} cells (the server can read at most {4} right now). Give the server more memory or save it in smaller pieces.",
+  "linkbuilder.schematic.unreadable": "This schematic cannot be read: it is not a WorldEdit, Litematica, Axiom or structure file, or it is damaged ({0}).",
   "linkbuilder.sculpt.distort": "Distort",
   "linkbuilder.sculpt.smooth": "Smooth",
   "linkbuilder.selection.brush_selection": "Brush selection",

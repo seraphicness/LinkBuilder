@@ -437,9 +437,14 @@ public final class Editor {
         }
     }
 
-    public void checkVolume(Player player, long volume) {
-        long max = Math.min(limits.getOrDefault(player.getUniqueId(), Long.MAX_VALUE),
+    /** The most blocks one edit of this player may touch. */
+    public long maxVolume(Player player) {
+        return Math.min(limits.getOrDefault(player.getUniqueId(), Long.MAX_VALUE),
                 player.hasPermission(ActionRegistry.PERMISSION_UNLIMITED) ? Long.MAX_VALUE : settings.maxVolume());
+    }
+
+    public void checkVolume(Player player, long volume) {
+        long max = maxVolume(player);
         if (volume > max) {
             throw new IllegalArgumentException(Tr.t("edit.the_edit_of_blocks_exceeds_the", volume, max));
         }

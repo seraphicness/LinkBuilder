@@ -143,8 +143,16 @@ public final class Nbt {
             case FLOAT -> in.readFloat();
             case DOUBLE -> in.readDouble();
             case BYTE_ARRAY -> {
-                byte[] a = new byte[checked(in.readInt())];
-                in.readFully(a);
+                int n = checked(in.readInt());
+                byte[] a = new byte[Math.min(n, STEP)];
+                for (int done = 0; done < n; ) {
+                    if (done == a.length) {
+                        a = java.util.Arrays.copyOf(a, (int) Math.min(n, (long) a.length * 2));
+                    }
+                    int len = a.length - done;
+                    in.readFully(a, done, len);
+                    done += len;
+                }
                 yield a;
             }
             case STRING -> in.readUTF();
@@ -170,15 +178,23 @@ public final class Nbt {
                 yield m;
             }
             case INT_ARRAY -> {
-                int[] a = new int[checked(in.readInt())];
-                for (int i = 0; i < a.length; i++) {
+                int n = checked(in.readInt());
+                int[] a = new int[Math.min(n, STEP)];
+                for (int i = 0; i < n; i++) {
+                    if (i == a.length) {
+                        a = java.util.Arrays.copyOf(a, (int) Math.min(n, (long) a.length * 2));
+                    }
                     a[i] = in.readInt();
                 }
                 yield a;
             }
             case LONG_ARRAY -> {
-                long[] a = new long[checked(in.readInt())];
-                for (int i = 0; i < a.length; i++) {
+                int n = checked(in.readInt());
+                long[] a = new long[Math.min(n, STEP)];
+                for (int i = 0; i < n; i++) {
+                    if (i == a.length) {
+                        a = java.util.Arrays.copyOf(a, (int) Math.min(n, (long) a.length * 2));
+                    }
                     a[i] = in.readLong();
                 }
                 yield a;
@@ -187,8 +203,14 @@ public final class Nbt {
         };
     }
 
+    /**
+     * Arrays grow as their data arrives, so a length that lies about the file runs out of input instead of
+     * reserving memory up front. Large builds (a 791x256x762 map is 154M cells) still read.
+     */
+    private static final int STEP = 1 << 20;
+
     private static int checked(int n) throws IOException {
-        if (n < 0 || n > 64 * 1024 * 1024) {
+        if (n < 0 || n > 1 << 30) {
             throw new IOException("Bad NBT length " + n);
         }
         return n;

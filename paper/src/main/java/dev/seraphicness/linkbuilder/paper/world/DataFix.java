@@ -61,12 +61,14 @@ public final class DataFix {
         return text(fix(References.BLOCK_STATE, in, from));
     }
 
-    /** {Name, Properties} → {@code name[k=v]}. */
+    /** {id, properties} (26.3) or {Name, Properties} (older) → {@code name[k=v]}. */
     public static String text(Map<?, ?> state) {
         Map<String, String> props = new LinkedHashMap<>();
-        if (state.get("Properties") instanceof Map<?, ?> m) {
+        Object p = state.get("properties") instanceof Map<?, ?> lower ? lower : state.get("Properties");
+        if (p instanceof Map<?, ?> m) {
             m.forEach((k, v) -> props.put(String.valueOf(k), String.valueOf(v)));
         }
-        return new BlockStateString(String.valueOf(state.get("Name")), props).toString();
+        Object name = state.get("id") instanceof String id ? id : state.get("Name");
+        return new BlockStateString(name == null ? "minecraft:air" : String.valueOf(name), props).toString();
     }
 }

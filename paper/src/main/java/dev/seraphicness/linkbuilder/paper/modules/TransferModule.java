@@ -75,6 +75,7 @@ public final class TransferModule {
         ed.async(c, () -> {
             // Litematica and Axiom files arrive converted to a Sponge schematic.
             Map<String, Object> root = ForeignSchematics.read(bytes, DataFix.current());
+            SchematicIO.checkSize(root);
             return root.containsKey("Anchor") ? BlueprintModule.decode(ed, root) : new SchematicIO(ed.codec()).read(root);
         }, res -> {
             Clipboard clip = res.clip();
