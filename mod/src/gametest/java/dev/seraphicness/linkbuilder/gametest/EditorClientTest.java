@@ -43,6 +43,10 @@ public final class EditorClientTest implements FabricClientGameTest {
     public void runTest(ClientGameTestContext c) {
         context = c;
         input = c.getInput();
+        if (System.getenv("LB_LOCAL") != null) {
+            local();
+            return;
+        }
         String server = System.getenv("LB_SERVER");
         if (server == null) {
             try (TestSingleplayerContext world = context.worldBuilder().create()) {
@@ -66,6 +70,69 @@ public final class EditorClientTest implements FabricClientGameTest {
         onServer();
         context.runOnClient(mc -> mc.disconnectFromWorld(net.minecraft.network.chat.Component.literal("done")));
         context.waitFor(mc -> mc.level == null, 400);
+        context.setScreen(TitleScreen::new);
+    }
+
+    // ------------------------------------------------------------------ singleplayer through a local Paper server
+
+    /**
+     * Singleplayer world → "reopen with LinkBuilder" → the mod's own Paper server: the same player (inventory), the
+     * same blocks, LinkBuilder edits, the server stops when the player leaves, and singleplayer sees the edit.
+     */
+    private void local() {
+        language("ko_kr");
+        var world = context.worldBuilder().create();
+        world.getConnection().waitForChunksRender();
+        int[] at = context.computeOnClient(mc -> new int[] { mc.player.getBlockX(), mc.player.getBlockY(), mc.player.getBlockZ() });
+        int x = at[0] + 3, y = at[1], z = at[2] + 3;
+        world.getServer().runOnServer(s -> {
+            s.overworld().setBlockAndUpdate(new net.minecraft.core.BlockPos(x, y, z), net.minecraft.world.level.block.Blocks.GOLD_BLOCK.defaultBlockState());
+            var p = s.getPlayerList().getPlayers().getFirst();
+            p.getInventory().setItem(8, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND, 7));
+        });
+        context.waitTicks(20);
+        String id = context.computeOnClient(mc -> mc.getSingleplayerServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT)
+                .toAbsolutePath().normalize().getFileName().toString());
+        String[] info = context.computeOnClient(mc -> new String[] { mc.getSingleplayerServer().getWorldData().getLevelName(),
+                mc.getSingleplayerServer().getWorldData().getGameType().getName() });
+        // the framework closes its own world (what "reopen with LinkBuilder" does with Save and Quit)
+        world.close();
+        context.runOnClient(mc -> {
+            dev.seraphicness.linkbuilder.mod.state.Prefs.get().localServerAccepted = true;
+            dev.seraphicness.linkbuilder.mod.local.LocalWorlds.open(new TitleScreen(), id, info[0], info[1], false);
+        });
+        // downloads Paper the first time
+        context.waitFor(mc -> {
+            var s = dev.seraphicness.linkbuilder.mod.local.LocalServer.current();
+            if (s != null && s.stage() == dev.seraphicness.linkbuilder.mod.local.LocalServer.Stage.FAILED) {
+                throw new AssertionError("local server failed: " + s.error() + " / " + String.join(" | ", new java.util.ArrayList<>(s.log).subList(Math.max(0, s.log.size() - 15), s.log.size())));
+            }
+            return mc.player != null && ClientState.get().accepted && !mc.hasSingleplayerServer();
+        }, 20 * 60 * 8);
+        check("singleplayer world opened on the local server", context.computeOnClient(mc -> !mc.hasSingleplayerServer() && mc.getCurrentServer() != null));
+        context.waitFor(mc -> mc.level.isLoaded(new net.minecraft.core.BlockPos(x, y, z)), 1200);
+        context.waitTicks(40);
+        check("same blocks: the gold block is there", block(x, y, z).contains("gold_block"));
+        int diamonds = context.computeOnClient(mc -> mc.player.getInventory().getItem(8).is(net.minecraft.world.item.Items.DIAMOND) ? mc.player.getInventory().getItem(8).getCount() : 0);
+        check("same player: 7 diamonds in the inventory (" + diamonds + ")", diamonds == 7);
+        act("select_box", ActionArgs.create().put("x1", x).put("y1", y + 1).put("z1", z).put("x2", x).put("y2", y + 1).put("z2", z));
+        act("set", ActionArgs.create().put("pattern", "minecraft:emerald_block"));
+        context.waitFor(mc -> mc.level.getBlockState(new net.minecraft.core.BlockPos(x, y + 1, z)).is(net.minecraft.world.level.block.Blocks.EMERALD_BLOCK), 200);
+        check("LinkBuilder edits in singleplayer", block(x, y + 1, z).contains("emerald_block"));
+        context.runOnClient(mc -> mc.disconnectFromWorld(net.minecraft.network.chat.Component.literal("done")));
+        context.waitFor(mc -> mc.level == null, 400);
+        context.waitFor(mc -> !dev.seraphicness.linkbuilder.mod.local.LocalServer.running(), 20 * 90);
+        check("the local server stopped when the player left", !dev.seraphicness.linkbuilder.mod.local.LocalServer.running());
+        // back in plain singleplayer: Paper saved the edit, the world still opens
+        context.runOnClient(mc -> mc.createWorldOpenFlows().openWorld(id, () -> { }));
+        context.waitFor(mc -> mc.player != null && mc.hasSingleplayerServer() && mc.level.isLoaded(new net.minecraft.core.BlockPos(x, y, z)), 2400);
+        context.waitTicks(40);
+        check("singleplayer again: the edit was saved", block(x, y + 1, z).contains("emerald_block"));
+        int again = context.computeOnClient(mc -> mc.player.getInventory().getItem(8).getCount());
+        check("singleplayer again: the inventory is still there (" + again + ")", again == 7);
+        context.runOnClient(mc -> mc.disconnectFromWorld(net.minecraft.network.chat.Component.literal("done")));
+        context.waitFor(mc -> mc.level == null, 600);
+        context.waitFor(mc -> !mc.hasSingleplayerServer() && !net.fabricmc.fabric.impl.client.gametest.threading.ThreadingImpl.isServerRunning, 1200);
         context.setScreen(TitleScreen::new);
     }
 

@@ -136,6 +136,8 @@ public final class Prefs {
     public final java.util.List<String> assetFolders = new java.util.ArrayList<>();
     /** Folders found by themselves (Litematica, WorldEdit, Axiom) that were taken off the library. */
     public final java.util.Set<String> hiddenFolders = new java.util.HashSet<>();
+    /** The singleplayer dialog (local Paper server, Minecraft EULA) was accepted once. */
+    public boolean localServerAccepted;
     public final java.util.Set<String> closedSections = new java.util.HashSet<>(java.util.List.of("mask_rules", "own_files", "colors", "gradients", "inventory", "gmask", "e_props"));
     public Map<String, Panel> dock = defaultDock();
     /** Settings of the tools, see {@link Options}. */

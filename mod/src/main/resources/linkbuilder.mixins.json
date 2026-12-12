@@ -22,7 +22,8 @@
     "GhostSodiumSliceMixin",
     "GhostSodiumSectionsMixin",
     "OrthoMixin",
-    "ProjectionMixin"
+    "ProjectionMixin",
+    "HandshakeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

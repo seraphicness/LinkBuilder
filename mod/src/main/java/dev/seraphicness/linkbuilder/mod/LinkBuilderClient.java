@@ -36,6 +36,7 @@ public final class LinkBuilderClient implements ClientModInitializer {
             }
         });
         BuilderInput.register();
+        dev.seraphicness.linkbuilder.mod.local.LocalWorlds.register();
         new WorldPreview().register();
         new BuilderHud().register();
         dev.seraphicness.linkbuilder.mod.mcp.McpServer.sync();

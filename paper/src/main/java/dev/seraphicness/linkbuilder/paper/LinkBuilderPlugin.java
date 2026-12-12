@@ -132,6 +132,7 @@ public final class LinkBuilderPlugin extends JavaPlugin implements Listener {
         ToolModule.register(registry, editor);
         FeatureModule.register(registry, editor);
         dev.seraphicness.linkbuilder.paper.modules.ModelModule.register(registry, editor);
+        LocalMode.install(this);
         sideWorlds = new SideWorlds(this);
         RestoreModule.register(registry, editor, sideWorlds);
         getLogger().info(Lang.console(Tr.t("server.actions_registered", registry.names().size())));

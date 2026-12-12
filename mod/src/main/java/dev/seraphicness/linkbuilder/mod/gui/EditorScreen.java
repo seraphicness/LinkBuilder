@@ -195,6 +195,7 @@ public final class EditorScreen extends Screen {
             }
         }
         studioOverlay(ui, left, w - right, top);
+        singleplayerCard(ui, left, w - right, top);
         ui.end();
         pieClick = pieRight = false;
         EntityPanels.flush(ui, false);
@@ -208,6 +209,33 @@ public final class EditorScreen extends Screen {
     }
 
     private final StudioCommands studio = new StudioCommands(this, PANELS);
+    private boolean reopen;
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (reopen) {
+            reopen = false;
+            dev.seraphicness.linkbuilder.mod.local.LocalWorlds.reopenCurrent();
+        }
+    }
+
+    /** Singleplayer has no LinkBuilder server: offer to reopen the world through a local one. */
+    private void singleplayerCard(Ui ui, int x0, int x1, int top) {
+        if (s.accepted || !minecraft.hasSingleplayerServer()) {
+            return;
+        }
+        String a = Lang.t("local.card_title"), b = Lang.t("local.card_body"), btn = Lang.t("local.card_button");
+        int cw = Math.min(x1 - x0 - 20, Math.max(ui.textWidth(b), ui.textWidth(a)) + 40);
+        int cx = (x0 + x1 - cw) / 2, cy = top + 30;
+        ui.rect(cx, cy, cw, 90, 0xF0202024);
+        ui.rect(cx, cy, cw, 2, 0xFF4C9AFF);
+        ui.text(a, cx + 14, cy + 8, 20, 0xFFFFFFFF);
+        ui.text(ui.fit(b, cw - 28), cx + 14, cy + 30, 20, Ui.MUTED);
+        if (ui.tab(null, btn, false, cx + 14, cy + 58, ui.textWidth(btn) + 30, 24)) {
+            reopen = true;
+        }
+    }
     private boolean pieClick, pieRight;
 
     /** What G/R/S is doing, the waiting picker, the view's state, and an open pie. */

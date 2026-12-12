@@ -50,9 +50,17 @@ tasks.withType<JavaCompile>().configureEach {
     options.release = javaVersion
 }
 
+// 싱글플레이: 모드가 띄우는 로컬 Paper 서버에 넣을 LinkBuilder 플러그인을 모드 jar 안에 싣는다
+evaluationDependsOn(":paper")
+val paperPlugin = project(":paper").tasks.named<Jar>("shadowJar")
+
 tasks.processResources {
     inputs.property("version", project.version)
     filesMatching("fabric.mod.json") { expand("version" to project.version) }
+    from(paperPlugin) {
+        into("linkbuilder/server")
+        rename { "LinkBuilder-Paper.jar" }
+    }
 }
 
 tasks.jar { archiveClassifier = "slim" }
